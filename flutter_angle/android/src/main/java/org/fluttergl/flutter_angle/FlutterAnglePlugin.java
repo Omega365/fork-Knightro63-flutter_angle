@@ -225,6 +225,9 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
       case "resizeTexture":
         changeSize(call, result);
         break;
+      case "deleteTexture":
+        deleteTextureImplementation(call, result);
+        break;
       default:
         result.notImplemented();
         break;
@@ -316,6 +319,20 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
     flutterTextureMap.get(id).resize(width,height);
   }
 
+  private void deleteTextureImplementation(MethodCall call, MethodChannel.Result result) {
+    // The codec sends small ids as Integer, but the map keys are Long.
+    Number textureId = call.argument("textureId");
+    FlutterGLTexture texture = (textureId == null) ? null : flutterTextureMap.remove(textureId.longValue());
+    if (texture != null) {
+      texture.dispose();
+    }
+    else {
+      // Already deleted or never created: there is nothing to release.
+      Log.w(TAG, "deleteTexture: no texture with id " + textureId);
+    }
+    result.success(null);
+  }
+
   // ANGLE (plugin2) methods: renamed with 'Angle'
   private void initOpenGLAngleImplementation(MethodChannel.Result result) {
     // Plugin2: using native ANGLE functions
@@ -400,6 +417,16 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
     }
     flutterTextureMap.clear();
 
+    // All textures share the OpenGL manager, so release it once, here.
+    if (openGLManager != null) {
+      try {
+        openGLManager.deinitGL();
+      } catch (Exception e) {
+        Log.e(TAG, "Error deinitializing OpenGL", e);
+      }
+      openGLManager = null;
+    }
+
     try {
       // Deinitialize native ANGLE resources
       if (nativeLibrariesLoaded) deinit();
@@ -419,6 +446,7 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
   private static native long getCurrentContext();
   private static native long createWindowSurfaceFromTexture(SurfaceTexture texture);
   private static native long createWindowSurfaceFromSurface(Surface surface);
+  private static native void destroyWindowSurface(long surface);
 
   private static class FlutterGLTexture {
     //final TextureRegistry textureRegistry;
@@ -432,7 +460,8 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
     public final TextureRegistry.SurfaceProducer surfaceProducer;
     public final boolean usingSurfaceProducer;
 
-    private boolean disposed = false;
+    // Read by finalize() on the finalizer thread.
+    private volatile boolean disposed = false;
     final long surfaceHandle;
 
     public FlutterGLTexture(
@@ -513,19 +542,26 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
     
     protected void dispose() {
       if (!disposed) {
+        // Set first: ANGLE reuses surface ids, so a second destroy could hit
+        // another texture's surface.
+        disposed = true;
+
+        // Destroy the EGL surface before the window it draws into is
+        // released. Do not make anything current here: with merged platform
+        // and UI threads, the context on this thread is the Dart context.
+        // The Dart side makes this surface not current before the delete.
+        if(openGLManager != null){
+          EGL14.eglDestroySurface(openGLManager.getEglDisplayAndroid(), surface);
+        }
+        else if(surfaceHandle != 0){
+          destroyWindowSurface(surfaceHandle);
+        }
+
         if (usingSurfaceProducer && surfaceProducer != null) {
           surfaceProducer.release();
         } else if (surfaceTextureEntry != null) {
           surfaceTextureEntry.release();
         }
-
-        if(openGLManager != null){
-          EGLDisplay dis = openGLManager.getEglDisplayAndroid();
-          EGL14.eglMakeCurrent(dis, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT);
-          EGL14.eglDestroySurface(dis, surface);
-          openGLManager.deinitGL();
-        }
-        disposed = true;
       }
     }
 
