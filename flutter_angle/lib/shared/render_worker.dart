@@ -6,6 +6,11 @@ class RenderWorker{
   late final Buffer vertexBuffer;
   late final Buffer vertexBuffer4FBO;
   late final RenderingContext _gl;
+  Program? _program;
+  late UniformLocation _positionSlot;
+  late UniformLocation _textureSlot;
+  late UniformLocation _texture0Uniform;
+  late UniformLocation _matrixUniform;
   
   RenderWorker(FlutterAngleTexture texture){
     _gl = texture.getContext();
@@ -62,18 +67,26 @@ class RenderWorker{
   void drawTexture({required WebGLTexture? texture, required Buffer vertexBuffer, Float32List? matrix}) {
     _gl.checkError("drawTexture 01");
     
-    final program = GlProgram(
-      _gl,
-      fragmentShader, 
-      vertexShader
-    ).program;
+    // Compiling and linking is slow, so do it once and keep the program
+    // until dispose(). It is built on the first draw, so the context that
+    // the frames use is current.
+    Program? program = _program;
+    if (program == null) {
+      program = GlProgram(
+        _gl,
+        fragmentShader,
+        vertexShader
+      ).program;
+      _program = program;
+
+      _positionSlot = _gl.getAttribLocation(program, "Position");
+      _textureSlot = _gl.getAttribLocation(program, "TextureCoords");
+      _texture0Uniform = _gl.getUniformLocation(program, "Texture0");
+      _matrixUniform = _gl.getUniformLocation(program, "matrix");
+    }
 
     _gl.useProgram(program);
     _gl.checkError("drawTexture 02");
-    
-    final _positionSlot = _gl.getAttribLocation(program, "Position");
-    final _textureSlot = _gl.getAttribLocation(program, "TextureCoords");
-    final _texture0Uniform = _gl.getUniformLocation(program, "Texture0");
     
     _gl.activeTexture(WebGL.TEXTURE10);
     _gl.bindTexture(WebGL.TEXTURE_2D, texture!);
@@ -91,7 +104,6 @@ class RenderWorker{
       _matrix = matrix;
     }
 
-    final _matrixUniform = _gl.getUniformLocation(program, "matrix");
     _gl.uniformMatrix4fv(_matrixUniform, false, _matrix);
     
     _gl.checkError("drawTexture 04");
@@ -113,14 +125,23 @@ class RenderWorker{
     
     _gl.checkError("drawTexture 08");
     _gl.drawArrays(WebGL.TRIANGLE_STRIP, 0, 4);
+    // The VAO is not kept: deleting it returns the binding to the default
+    // VAO, so the app's own vertex state never lands in it.
     _gl.deleteVertexArray(vao);
     _gl.checkError("drawTexture 09");
-    _gl.deleteProgram(program);
   }
 
   void dispose(){
     _gl.deleteBuffer(vertexBuffer);
     _gl.deleteBuffer(vertexBuffer4FBO);
+
+    // GlProgram flagged the shaders for deletion after linking, so they
+    // are freed with the program.
+    final program = _program;
+    if (program != null) {
+      _gl.deleteProgram(program);
+      _program = null;
+    }
   }
 
   final vertexShader = """
