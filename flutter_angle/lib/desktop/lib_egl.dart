@@ -9,15 +9,26 @@ import './index.dart';
 class EGL {
   EGL({bool useAngle = true}) {
     loadEGL(useAngle: useAngle);
+    _liveInstances++;
   }
 
   static LibEGL? _libEGL;
+  // _libEGL is shared by all instances, so only the last dispose may clear it.
+  static int _liveInstances = 0;
+  bool _disposed = false;
   //
   // Public APIs
   //
 
   void dispose() {
-    _libEGL = null;
+    if (_disposed) return;
+    _disposed = true;
+    _liveInstances--;
+    // Clear it when no instance is left, so that the next instance loads the
+    // library it asks for (ANGLE or system EGL on Android).
+    if (_liveInstances == 0) {
+      _libEGL = null;
+    }
   }
 
   static EglError eglGetError() {
