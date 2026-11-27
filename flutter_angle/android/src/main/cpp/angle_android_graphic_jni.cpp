@@ -18,12 +18,46 @@ static EGLDisplay g_display = EGL_NO_DISPLAY;
 static EGLContext g_context = EGL_NO_CONTEXT;
 static EGLSurface g_pbufferSurface = EGL_NO_SURFACE;
 static EGLConfig g_config = nullptr;
+// g_config with MSAA, for textures created with antialias. Null when the
+// device has none.
+static EGLConfig g_msaaConfig = nullptr;
 static char g_errorMessage[256] = {0};
 
 static void setError(const char* err) {
     strncpy(g_errorMessage, err, sizeof(g_errorMessage) - 1);
     g_errorMessage[sizeof(g_errorMessage) - 1] = '\0';
     ALOGE("%s", err);
+}
+
+static EGLint getConfigAttrib(EGLConfig config, EGLint attribute) {
+    EGLint value = 0;
+    eglGetConfigAttrib(g_display, config, attribute, &value);
+    return value;
+}
+
+// A multisampled default framebuffer cannot be the target of
+// glBlitFramebuffer, so MSAA is only used when the texture asks for it.
+// antialias is a hint, as in WebGL: without an MSAA surface, use g_config.
+static EGLSurface createTextureWindowSurface(ANativeWindow* window, jboolean antialias) {
+    const EGLint attribs[] = { EGL_NONE };
+    if (antialias) {
+        if (g_msaaConfig) {
+            EGLSurface surface = eglCreateWindowSurface(g_display, g_msaaConfig, window, attribs);
+            if (surface != EGL_NO_SURFACE) {
+                ALOG("Window surface uses the MSAA config: %d samples",
+                     getConfigAttrib(g_msaaConfig, EGL_SAMPLES));
+                return surface;
+            }
+            ALOGE("MSAA window surface failed: EGL error 0x%x", eglGetError());
+        }
+        ALOG("antialias requested, but no MSAA window surface; using the default config");
+    }
+    EGLSurface surface = eglCreateWindowSurface(g_display, g_config, window, attribs);
+    if (surface != EGL_NO_SURFACE) {
+        ALOG("Window surface uses the default config: %d samples",
+             getConfigAttrib(g_config, EGL_SAMPLES));
+    }
+    return surface;
 }
 
 extern "C" {
@@ -80,6 +114,46 @@ Java_org_fluttergl_flutter_1angle_FlutterAnglePlugin_init(JNIEnv* env, jclass cl
     if (!eglChooseConfig(g_display, configAttribs, &g_config, 1, &numConfigs) || numConfigs < 1) {
         setError("Failed to choose EGL config");
         return JNI_FALSE;
+    }
+
+    // Optional: without it, textures created with antialias use g_config.
+    g_msaaConfig = nullptr;
+    const EGLint msaaConfigAttribs[] = {
+            EGL_RENDERABLE_TYPE, EGL_OPENGL_ES3_BIT_KHR,
+            EGL_RED_SIZE, 8,
+            EGL_GREEN_SIZE, 8,
+            EGL_BLUE_SIZE, 8,
+            EGL_ALPHA_SIZE, 8,
+            EGL_DEPTH_SIZE, 24,
+            EGL_STENCIL_SIZE, 8,
+            EGL_SAMPLE_BUFFERS, 1,
+            EGL_SAMPLES, 4,
+            EGL_NONE
+    };
+    EGLConfig msaaConfig = nullptr;
+    EGLint numMsaaConfigs = 0;
+    if (eglChooseConfig(g_display, msaaConfigAttribs, &msaaConfig, 1, &numMsaaConfigs) &&
+        numMsaaConfigs > 0) {
+        // eglMakeCurrent checks these sizes against the context's config.
+        // Keep them equal to g_config's, so that a context that accepts a
+        // surface without MSAA also accepts one with it.
+        const EGLint sameAttribs[] = {
+                EGL_RED_SIZE, EGL_GREEN_SIZE, EGL_BLUE_SIZE, EGL_ALPHA_SIZE,
+                EGL_DEPTH_SIZE, EGL_STENCIL_SIZE
+        };
+        bool compatible = getConfigAttrib(msaaConfig, EGL_SAMPLES) > 1;
+        for (EGLint attrib : sameAttribs) {
+            compatible = compatible &&
+                    getConfigAttrib(msaaConfig, attrib) == getConfigAttrib(g_config, attrib);
+        }
+        if (compatible) {
+            g_msaaConfig = msaaConfig;
+        }
+    }
+    if (g_msaaConfig) {
+        ALOG("MSAA EGL config: %d samples", getConfigAttrib(g_msaaConfig, EGL_SAMPLES));
+    } else {
+        ALOG("No MSAA EGL config; textures created with antialias use the default config");
     }
 
     const EGLint contextAttribs[] = {
@@ -148,7 +222,7 @@ Java_org_fluttergl_flutter_1angle_FlutterAnglePlugin_getCurrentContext(JNIEnv* e
 }
 
 JNIEXPORT jlong JNICALL
-Java_org_fluttergl_flutter_1angle_FlutterAnglePlugin_createWindowSurfaceFromTexture(JNIEnv* env, jclass clazz, jobject surfaceTexture) {
+Java_org_fluttergl_flutter_1angle_FlutterAnglePlugin_createWindowSurfaceFromTexture(JNIEnv* env, jclass clazz, jobject surfaceTexture, jboolean antialias) {
     if (g_display == EGL_NO_DISPLAY || !g_config) {
         setError("EGL not initialized");
         return 0;
@@ -182,8 +256,7 @@ Java_org_fluttergl_flutter_1angle_FlutterAnglePlugin_createWindowSurfaceFromText
         return 0;
     }
 
-    const EGLint attribs[] = { EGL_NONE };
-    EGLSurface eglSurface = eglCreateWindowSurface(g_display, g_config, window, attribs);
+    EGLSurface eglSurface = createTextureWindowSurface(window, antialias);
     ANativeWindow_release(window);
 
     // Clean up Java objects
@@ -201,7 +274,7 @@ Java_org_fluttergl_flutter_1angle_FlutterAnglePlugin_createWindowSurfaceFromText
 
 // Add new method to create window surface directly from Surface object
 JNIEXPORT jlong JNICALL
-Java_org_fluttergl_flutter_1angle_FlutterAnglePlugin_createWindowSurfaceFromSurface(JNIEnv* env, jclass clazz, jobject surface) {
+Java_org_fluttergl_flutter_1angle_FlutterAnglePlugin_createWindowSurfaceFromSurface(JNIEnv* env, jclass clazz, jobject surface, jboolean antialias) {
     if (g_display == EGL_NO_DISPLAY || !g_config) {
         setError("EGL not initialized");
         return 0;
@@ -214,8 +287,7 @@ Java_org_fluttergl_flutter_1angle_FlutterAnglePlugin_createWindowSurfaceFromSurf
         return 0;
     }
 
-    const EGLint attribs[] = { EGL_NONE };
-    EGLSurface eglSurface = eglCreateWindowSurface(g_display, g_config, window, attribs);
+    EGLSurface eglSurface = createTextureWindowSurface(window, antialias);
     ANativeWindow_release(window);
 
     if (eglSurface == EGL_NO_SURFACE) {
