@@ -156,6 +156,9 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
   /// when the Flutter Engine is detached from the Activity
   private MethodChannel channel;
   private OpenGLManager openGLManager = null;
+  // Set when the native ANGLE init fails on a device that AngleCheck allows,
+  // so that this plugin keeps using the system GLES path from then on.
+  private boolean angleInitFailed = false;
   private TextureRegistry textureRegistry;
 
   private Context context; 
@@ -204,7 +207,7 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
         break;
       // Plugin2 methods (ANGLE) – note the "Angle" suffix
       case "initOpenGLAngle":
-        if(AngleCheck.isAllowed(this.context)){
+        if(!angleInitFailed && AngleCheck.isAllowed(this.context)){
           initOpenGLAngleImplementation(result);
         }
         else{
@@ -212,7 +215,7 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
         }
         break;
       case "createTextureAngle":
-        if(AngleCheck.isAllowed(this.context)){
+        if(!angleInitFailed && AngleCheck.isAllowed(this.context)){
           createTextureAngleImplementation(call, result);
         }
         else{
@@ -243,7 +246,7 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
     response.put("context", openGLManager.getEGLContext().getNativeHandle());
     response.put("eglConfigId", openGLManager.getConfigId());
     response.put("dummySurface", dummySurface);
-    response.put("forceOpengl", !AngleCheck.isAllowed(this.context));
+    response.put("forceOpengl", angleInitFailed || !AngleCheck.isAllowed(this.context));
     result.success(response);
   }
 
@@ -318,8 +321,13 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
     // Plugin2: using native ANGLE functions
     if (!init()) {
       String error = getError();
-      Log.e(TAG, "ANGLE init failed: " + error);
-      result.error("OpenGL Init Error", error, null);
+      Log.e(TAG, "ANGLE init failed, falling back to system OpenGL ES: " + error);
+      // The system GLES driver can still work where ANGLE's Vulkan backend
+      // fails. Release what the failed init created, and tell Dart to use
+      // the system path through forceOpengl.
+      deinit();
+      angleInitFailed = true;
+      initOpenGLImplementation(result);
       return;
     }
 
