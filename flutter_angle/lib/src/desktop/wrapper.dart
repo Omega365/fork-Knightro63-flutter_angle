@@ -17,8 +17,12 @@ class RenderingContext {
   final int width;
   final int height;
   final bool checkGlErrorOnEveryCall;
+  /// Gives the framebuffer that `bindFramebuffer(target, null)` binds. When
+  /// the output goes to an FBO instead of an EGL surface, that FBO is the
+  /// default framebuffer, not 0. Without it, 0 is used.
+  final int Function()? defaultFramebuffer;
 
-  RenderingContext.create(this.gl, this.width, this.height, [this.checkGlErrorOnEveryCall = false]);
+  RenderingContext.create(this.gl, this.width, this.height, [this.checkGlErrorOnEveryCall = false, this.defaultFramebuffer]);
 
   /// As allocating and freeing native memory is expensive and we need regularly
   /// buffers to receive values from FFI function we create a small set here that will
@@ -349,9 +353,7 @@ class RenderingContext {
 
   void bindFramebuffer(int target, Framebuffer? framebuffer){
     startCheck('bindFramebuffer');
-    if(framebuffer != null){
-      gl.glBindFramebuffer(target, framebuffer.id);
-    }
+    gl.glBindFramebuffer(target, framebuffer?.id ?? defaultFramebuffer?.call() ?? 0);
     checkError('bindFramebuffer');
   }
 
@@ -363,9 +365,7 @@ class RenderingContext {
 
   void bindTexture(int target, WebGLTexture? texture) {
     startCheck('bindTexture');
-    if(texture != null){
-      gl.glBindTexture(target, texture.id);
-    }
+    gl.glBindTexture(target, texture?.id ?? 0);
     checkError('bindTexture');
   }
 
