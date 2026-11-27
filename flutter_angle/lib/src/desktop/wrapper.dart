@@ -293,10 +293,9 @@ class RenderingContext {
 
   void vertexAttribIPointer(int index, int size, int type, int stride, int pointer){
     startCheck('vertexAttribIPointer');
-    var _pointer = calloc<Int32>();
-    _pointer.value = pointer;
-    gl.glVertexAttribIPointer(index, size, type, stride, _pointer.cast<Void>());
-    calloc.free(_pointer);
+    // GL reads this argument as a byte offset into the bound ARRAY_BUFFER, not as a pointer to read.
+    Pointer<Void> offsetPointer = Pointer<Void>.fromAddress(pointer);
+    gl.glVertexAttribIPointer(index, size, type, stride, offsetPointer);
     checkError('vertexAttribIPointer');
   }
 
