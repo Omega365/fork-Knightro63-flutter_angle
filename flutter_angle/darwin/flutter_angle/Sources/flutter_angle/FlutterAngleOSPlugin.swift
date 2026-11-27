@@ -10,6 +10,9 @@ import CoreVideo
 
   private var textures: IOSurfaceRef?
   private var textureToPixelBuffer: Unmanaged<CVPixelBuffer>?
+  // copyPixelBuffer runs on the raster thread, while create, resize and
+  // dispose replace or release the buffer on the platform thread.
+  private let pixelBufferLock = NSLock()
 
   private var width: Int = 0
   private var height: Int = 0
@@ -86,10 +89,15 @@ import CoreVideo
   }
 
   private func cleanCurrentBuffers() {
-    if let activeBuffer = textureToPixelBuffer {
+    // Take the buffer out under the lock, so copyPixelBuffer either retains
+    // it first or sees nil. The release can then happen outside the lock.
+    pixelBufferLock.lock()
+    let oldBuffer = textureToPixelBuffer
+    textureToPixelBuffer = nil
+    pixelBufferLock.unlock()
+    if let activeBuffer = oldBuffer {
       activeBuffer.release() 
     }
-    textureToPixelBuffer = nil
     textures = nil              
   }
 
@@ -128,13 +136,19 @@ import CoreVideo
       return false
     }
 
+    pixelBufferLock.lock()
     textureToPixelBuffer = validBuffer
+    pixelBufferLock.unlock()
     return true
   }
 }
 
 extension FlutterAngleOSPlugin: FlutterTexture {
   public func copyPixelBuffer() -> Unmanaged<CVPixelBuffer>? {
+    // Retain while the lock is held, so the platform thread cannot release
+    // the buffer between the read and the retain.
+    pixelBufferLock.lock()
+    defer { pixelBufferLock.unlock() }
     guard let bufferWrapper = textureToPixelBuffer else { return nil }
     let pixBuffer = bufferWrapper.takeUnretainedValue()
     return Unmanaged.passRetained(pixBuffer)
