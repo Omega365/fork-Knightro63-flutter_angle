@@ -508,8 +508,19 @@ class FlutterAngle {
     if(_useSurface){
       final surfacePointer = result['surfacePointer'] as int;
       final surfacePtr = Pointer<Void>.fromAddress(surfacePointer);
-      texture.surfaceId = Platform.isWindows?_createEGLSurfaceFromD3DSurface(surfacePtr, width, height) :_createEGLSurfaceFromIOSurface(surfacePtr, width, height);
-      _libEGL!.eglMakeCurrent(_display, texture.surfaceId!, texture.surfaceId!, _baseAppContext);
+      final oldSurface = texture.surfaceId;
+      final newSurface = Platform.isWindows?_createEGLSurfaceFromD3DSurface(surfacePtr, width, height) :_createEGLSurfaceFromIOSurface(surfacePtr, width, height);
+      // If no new surface was made, keep the old one: it is still a valid
+      // surface, and deleteTexture can still destroy it later.
+      if(newSurface != null && newSurface != nullptr){
+        texture.surfaceId = newSurface;
+        _libEGL!.eglMakeCurrent(_display, newSurface, newSurface, _baseAppContext);
+        // ANGLE keeps the old IOSurface or D3D texture alive until its surface
+        // is destroyed. Destroy it only after the new surface is current.
+        if(oldSurface != null && oldSurface != nullptr && oldSurface != newSurface){
+          _libEGL!.eglDestroySurface(_display, oldSurface);
+        }
+      }
     }
     else if(result != null){
       final int rbo = (result['openglTexture'] as int?) ?? (result['rbo'] as int?) ?? 0;
