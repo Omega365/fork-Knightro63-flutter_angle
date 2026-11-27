@@ -557,7 +557,23 @@ class FlutterAngle {
   }
 
   Future<void> deleteTexture(FlutterAngleTexture texture,[bool releaseAll = true]) async {
-    if (Platform.isAndroid) return;
+    if (Platform.isAndroid) {
+      if (!releaseAll) return;
+      // The plugin destroys the EGL surface and then releases its window, so
+      // the surface must not be current then. Only this context makes it
+      // current: if this context is current, go back to the surface that
+      // init() made current.
+      try {
+        if (!_disposed && texture.surfaceId != nullptr && _libEGL!.eglGetCurrentContext() == _baseAppContext) {
+          _libEGL!.eglMakeCurrent(_display, _dummySurface, _dummySurface, _baseAppContext);
+        }
+      } catch (e) {
+        angleConsole.warning('deleteTexture: could not release the surface: $e');
+      }
+      texture.surfaceId = nullptr;
+      await _channel.invokeMethod('deleteTexture', {"textureId": texture.textureId});
+      return;
+    }
 
     if(_useSurface && texture.surfaceId != nullptr){
       _libEGL!.eglMakeCurrent(_display, texture.surfaceId!, texture.surfaceId!, _baseAppContext);

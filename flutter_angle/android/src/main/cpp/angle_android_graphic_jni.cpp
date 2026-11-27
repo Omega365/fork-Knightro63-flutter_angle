@@ -30,6 +30,29 @@ extern "C" {
 
 JNIEXPORT jboolean JNICALL
 Java_org_fluttergl_flutter_1angle_FlutterAnglePlugin_init(JNIEnv* env, jclass clazz) {
+    // Each FlutterAngle.init() calls this. Keep the context from an earlier
+    // call while it is valid, so that it and its pbuffer are not leaked.
+    // Make nothing current here: a Dart context can be current on this thread.
+    if (g_display != EGL_NO_DISPLAY && g_context != EGL_NO_CONTEXT &&
+        g_pbufferSurface != EGL_NO_SURFACE) {
+        EGLint configId = 0;
+        if (eglQueryContext(g_display, g_context, EGL_CONFIG_ID, &configId)) {
+            return JNI_TRUE;
+        }
+    }
+
+    // Release what an earlier call that failed left behind.
+    if (g_display != EGL_NO_DISPLAY) {
+        if (g_pbufferSurface != EGL_NO_SURFACE) {
+            eglDestroySurface(g_display, g_pbufferSurface);
+            g_pbufferSurface = EGL_NO_SURFACE;
+        }
+        if (g_context != EGL_NO_CONTEXT) {
+            eglDestroyContext(g_display, g_context);
+            g_context = EGL_NO_CONTEXT;
+        }
+    }
+
     g_display = eglGetDisplay(EGL_DEFAULT_DISPLAY);
     if (g_display == EGL_NO_DISPLAY) {
         setError("eglGetDisplay failed");
@@ -202,6 +225,17 @@ Java_org_fluttergl_flutter_1angle_FlutterAnglePlugin_createWindowSurfaceFromSurf
 
     ALOG("Created window surface from Surface: %p", eglSurface);
     return reinterpret_cast<jlong>(eglSurface);
+}
+
+JNIEXPORT void JNICALL
+Java_org_fluttergl_flutter_1angle_FlutterAnglePlugin_destroyWindowSurface(JNIEnv* env, jclass clazz, jlong surface) {
+    if (g_display == EGL_NO_DISPLAY || surface == 0) {
+        return;
+    }
+
+    if (!eglDestroySurface(g_display, reinterpret_cast<EGLSurface>(surface))) {
+        setError("Failed to destroy window surface");
+    }
 }
 
 } // extern "C"
