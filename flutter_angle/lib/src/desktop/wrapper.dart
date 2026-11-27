@@ -257,7 +257,7 @@ class RenderingContext {
 
   void uniform2uiv(UniformLocation? location, Uint32List v){
     startCheck('uniform2uiv');
-    gl.glUniform2uiv(location?.id  ?? nullptr.address, v.length, v);
+    gl.glUniform2uiv(location?.id  ?? nullptr.address, v.length ~/ 2, v);
     checkError('uniform2uiv'); 
   }
 
@@ -269,7 +269,7 @@ class RenderingContext {
 
   void uniform3uiv(UniformLocation? location, Uint32List v){
     startCheck('uniform3uiv');
-    gl.glUniform3uiv(location?.id  ?? nullptr.address, v.length, v);
+    gl.glUniform3uiv(location?.id  ?? nullptr.address, v.length ~/ 3, v);
     checkError('uniform3uiv'); 
   }
 
@@ -281,7 +281,7 @@ class RenderingContext {
 
   void uniform4uiv(UniformLocation? location, Uint32List v){
     startCheck('uniform4uiv');
-    gl.glUniform4uiv(location?.id  ?? nullptr.address, v.length, v);
+    gl.glUniform4uiv(location?.id  ?? nullptr.address, v.length ~/ 4, v);
     checkError('uniform4uiv'); 
   }
 
