@@ -115,7 +115,7 @@ class LibOpenGLES {
   ) {
     return (_glActiveTexture ??=
         _dylib.lookupFunction<_c_glActiveTexture, _dart_glActiveTexture>(
-            'glActiveTexture'))(
+            'glActiveTexture', isLeaf: true))(
       texture,
     );
   }
@@ -128,7 +128,7 @@ class LibOpenGLES {
   ) {
     return (_glAttachShader ??=
         _dylib.lookupFunction<_c_glAttachShader, _dart_glAttachShader>(
-            'glAttachShader'))(
+            'glAttachShader', isLeaf: true))(
       program,
       shader,
     );
@@ -143,7 +143,7 @@ class LibOpenGLES {
   ) {
     return (_glBindAttribLocation ??= _dylib.lookupFunction<
         _c_glBindAttribLocation,
-        _dart_glBindAttribLocation>('glBindAttribLocation'))(
+        _dart_glBindAttribLocation>('glBindAttribLocation', isLeaf: true))(
       program,
       index,
       name,
@@ -157,7 +157,7 @@ class LibOpenGLES {
     int buffer,
   ) {
     return (_glBindBuffer ??= _dylib
-        .lookupFunction<_c_glBindBuffer, _dart_glBindBuffer>('glBindBuffer'))(
+        .lookupFunction<_c_glBindBuffer, _dart_glBindBuffer>('glBindBuffer', isLeaf: true))(
       target,
       buffer,
     );
@@ -171,7 +171,7 @@ class LibOpenGLES {
   ) {
     return (_glBindFramebuffer ??=
         _dylib.lookupFunction<_c_glBindFramebuffer, _dart_glBindFramebuffer>(
-            'glBindFramebuffer'))(
+            'glBindFramebuffer', isLeaf: true))(
       target,
       framebuffer,
     );
@@ -185,7 +185,7 @@ class LibOpenGLES {
   ) {
     return (_glBindRenderbuffer ??=
         _dylib.lookupFunction<_c_glBindRenderbuffer, _dart_glBindRenderbuffer>(
-            'glBindRenderbuffer'))(
+            'glBindRenderbuffer', isLeaf: true))(
       target,
       renderbuffer,
     );
@@ -199,7 +199,7 @@ class LibOpenGLES {
   ) {
     return (_glBindTexture ??=
         _dylib.lookupFunction<_c_glBindTexture, _dart_glBindTexture>(
-            'glBindTexture'))(
+            'glBindTexture', isLeaf: true))(
       target,
       texture,
     );
@@ -214,7 +214,7 @@ class LibOpenGLES {
     double alpha,
   ) {
     return (_glBlendColor ??= _dylib
-        .lookupFunction<_c_glBlendColor, _dart_glBlendColor>('glBlendColor'))(
+        .lookupFunction<_c_glBlendColor, _dart_glBlendColor>('glBlendColor', isLeaf: true))(
       red,
       green,
       blue,
@@ -229,7 +229,7 @@ class LibOpenGLES {
   ) {
     return (_glBlendEquation ??=
         _dylib.lookupFunction<_c_glBlendEquation, _dart_glBlendEquation>(
-            'glBlendEquation'))(
+            'glBlendEquation', isLeaf: true))(
       mode,
     );
   }
@@ -242,7 +242,7 @@ class LibOpenGLES {
   ) {
     return (_glBlendEquationSeparate ??= _dylib.lookupFunction<
         _c_glBlendEquationSeparate,
-        _dart_glBlendEquationSeparate>('glBlendEquationSeparate'))(
+        _dart_glBlendEquationSeparate>('glBlendEquationSeparate', isLeaf: true))(
       modeRGB,
       modeAlpha,
     );
@@ -255,7 +255,7 @@ class LibOpenGLES {
     int dfactor,
   ) {
     return (_glBlendFunc ??= _dylib
-        .lookupFunction<_c_glBlendFunc, _dart_glBlendFunc>('glBlendFunc'))(
+        .lookupFunction<_c_glBlendFunc, _dart_glBlendFunc>('glBlendFunc', isLeaf: true))(
       sfactor,
       dfactor,
     );
@@ -271,7 +271,7 @@ class LibOpenGLES {
   ) {
     return (_glBlendFuncSeparate ??= _dylib.lookupFunction<
         _c_glBlendFuncSeparate,
-        _dart_glBlendFuncSeparate>('glBlendFuncSeparate'))(
+        _dart_glBlendFuncSeparate>('glBlendFuncSeparate', isLeaf: true))(
       sfactorRGB,
       dfactorRGB,
       sfactorAlpha,
@@ -288,7 +288,7 @@ class LibOpenGLES {
     int usage,
   ) {
     return (_glBufferData ??= _dylib
-        .lookupFunction<_c_glBufferData, _dart_glBufferData>('glBufferData'))(
+        .lookupFunction<_c_glBufferData, _dart_glBufferData>('glBufferData', isLeaf: true))(
       target,
       size,
       data,
@@ -385,7 +385,7 @@ class LibOpenGLES {
   ) {
     return (_glCheckFramebufferStatus ??= _dylib.lookupFunction<
         _c_glCheckFramebufferStatus,
-        _dart_glCheckFramebufferStatus>('glCheckFramebufferStatus'))(
+        _dart_glCheckFramebufferStatus>('glCheckFramebufferStatus', isLeaf: true))(
       target,
     );
   }
@@ -396,7 +396,7 @@ class LibOpenGLES {
     int mask,
   ) {
     return (_glClear ??=
-        _dylib.lookupFunction<_c_glClear, _dart_glClear>('glClear'))(
+        _dylib.lookupFunction<_c_glClear, _dart_glClear>('glClear', isLeaf: true))(
       mask,
     );
   }
@@ -410,7 +410,7 @@ class LibOpenGLES {
     double alpha,
   ) {
     return (_glClearColor ??= _dylib
-        .lookupFunction<_c_glClearColor, _dart_glClearColor>('glClearColor'))(
+        .lookupFunction<_c_glClearColor, _dart_glClearColor>('glClearColor', isLeaf: true))(
       red,
       green,
       blue,
@@ -425,7 +425,7 @@ class LibOpenGLES {
   ) {
     return (_glClearDepthf ??=
         _dylib.lookupFunction<_c_glClearDepthf, _dart_glClearDepthf>(
-            'glClearDepthf'))(
+            'glClearDepthf', isLeaf: true))(
       d,
     );
   }
@@ -437,7 +437,7 @@ class LibOpenGLES {
   ) {
     return (_glClearStencil ??=
         _dylib.lookupFunction<_c_glClearStencil, _dart_glClearStencil>(
-            'glClearStencil'))(
+            'glClearStencil', isLeaf: true))(
       s,
     );
   }
@@ -451,7 +451,7 @@ class LibOpenGLES {
     int alpha,
   ) {
     return (_glColorMask ??= _dylib
-        .lookupFunction<_c_glColorMask, _dart_glColorMask>('glColorMask'))(
+        .lookupFunction<_c_glColorMask, _dart_glColorMask>('glColorMask', isLeaf: true))(
       red,
       green,
       blue,
@@ -616,7 +616,7 @@ class LibOpenGLES {
   ) {
     return (_glCopyTexImage2D ??=
         _dylib.lookupFunction<_c_glCopyTexImage2D, _dart_glCopyTexImage2D>(
-            'glCopyTexImage2D'))(
+            'glCopyTexImage2D', isLeaf: true))(
       target,
       level,
       internalformat,
@@ -642,7 +642,7 @@ class LibOpenGLES {
   ) {
     return (_glCopyTexSubImage2D ??= _dylib.lookupFunction<
         _c_glCopyTexSubImage2D,
-        _dart_glCopyTexSubImage2D>('glCopyTexSubImage2D'))(
+        _dart_glCopyTexSubImage2D>('glCopyTexSubImage2D', isLeaf: true))(
       target,
       level,
       xoffset,
@@ -659,7 +659,7 @@ class LibOpenGLES {
   int glCreateProgram() {
     return (_glCreateProgram ??=
         _dylib.lookupFunction<_c_glCreateProgram, _dart_glCreateProgram>(
-            'glCreateProgram'))();
+            'glCreateProgram', isLeaf: true))();
   }
 
   _dart_glCreateProgram? _glCreateProgram;
@@ -669,7 +669,7 @@ class LibOpenGLES {
   ) {
     return (_glCreateShader ??=
         _dylib.lookupFunction<_c_glCreateShader, _dart_glCreateShader>(
-            'glCreateShader'))(
+            'glCreateShader', isLeaf: true))(
       type,
     );
   }
@@ -680,7 +680,7 @@ class LibOpenGLES {
     int mode,
   ) {
     return (_glCullFace ??=
-        _dylib.lookupFunction<_c_glCullFace, _dart_glCullFace>('glCullFace'))(
+        _dylib.lookupFunction<_c_glCullFace, _dart_glCullFace>('glCullFace', isLeaf: true))(
       mode,
     );
   }
@@ -712,7 +712,7 @@ class LibOpenGLES {
   ) {
     return (_glDeleteBuffers ??=
         _dylib.lookupFunction<_c_glDeleteBuffers, _dart_glDeleteBuffers>(
-            'glDeleteBuffers'))(
+            'glDeleteBuffers', isLeaf: true))(
       n,
       buffers,
     );
@@ -763,7 +763,7 @@ class LibOpenGLES {
   ) {
     return (_glDeleteProgram ??=
         _dylib.lookupFunction<_c_glDeleteProgram, _dart_glDeleteProgram>(
-            'glDeleteProgram'))(
+            'glDeleteProgram', isLeaf: true))(
       program,
     );
   }
@@ -795,7 +795,7 @@ class LibOpenGLES {
   ) {
     return (_glDeleteRenderbuffers ??= _dylib.lookupFunction<
         _c_glDeleteRenderbuffers,
-        _dart_glDeleteRenderbuffers>('glDeleteRenderbuffers'))(
+        _dart_glDeleteRenderbuffers>('glDeleteRenderbuffers', isLeaf: true))(
       n,
       renderbuffers,
     );
@@ -808,7 +808,7 @@ class LibOpenGLES {
   ) {
     return (_glDeleteShader ??=
         _dylib.lookupFunction<_c_glDeleteShader, _dart_glDeleteShader>(
-            'glDeleteShader'))(
+            'glDeleteShader', isLeaf: true))(
       shader,
     );
   }
@@ -845,7 +845,7 @@ class LibOpenGLES {
     int func,
   ) {
     return (_glDepthFunc ??= _dylib
-        .lookupFunction<_c_glDepthFunc, _dart_glDepthFunc>('glDepthFunc'))(
+        .lookupFunction<_c_glDepthFunc, _dart_glDepthFunc>('glDepthFunc', isLeaf: true))(
       func,
     );
   }
@@ -856,7 +856,7 @@ class LibOpenGLES {
     int flag,
   ) {
     return (_glDepthMask ??= _dylib
-        .lookupFunction<_c_glDepthMask, _dart_glDepthMask>('glDepthMask'))(
+        .lookupFunction<_c_glDepthMask, _dart_glDepthMask>('glDepthMask', isLeaf: true))(
       flag,
     );
   }
@@ -869,7 +869,7 @@ class LibOpenGLES {
   ) {
     return (_glDepthRangef ??=
         _dylib.lookupFunction<_c_glDepthRangef, _dart_glDepthRangef>(
-            'glDepthRangef'))(
+            'glDepthRangef', isLeaf: true))(
       n,
       f,
     );
@@ -883,7 +883,7 @@ class LibOpenGLES {
   ) {
     return (_glDetachShader ??=
         _dylib.lookupFunction<_c_glDetachShader, _dart_glDetachShader>(
-            'glDetachShader'))(
+            'glDetachShader', isLeaf: true))(
       program,
       shader,
     );
@@ -895,7 +895,7 @@ class LibOpenGLES {
     int cap,
   ) {
     return (_glDisable ??=
-        _dylib.lookupFunction<_c_glDisable, _dart_glDisable>('glDisable'))(
+        _dylib.lookupFunction<_c_glDisable, _dart_glDisable>('glDisable', isLeaf: true))(
       cap,
     );
   }
@@ -907,7 +907,7 @@ class LibOpenGLES {
   ) {
     return (_glDisableVertexAttribArray ??= _dylib.lookupFunction<
         _c_glDisableVertexAttribArray,
-        _dart_glDisableVertexAttribArray>('glDisableVertexAttribArray'))(
+        _dart_glDisableVertexAttribArray>('glDisableVertexAttribArray', isLeaf: true))(
       index,
     );
   }
@@ -920,7 +920,7 @@ class LibOpenGLES {
     int count,
   ) {
     return (_glDrawArrays ??= _dylib
-        .lookupFunction<_c_glDrawArrays, _dart_glDrawArrays>('glDrawArrays'))(
+        .lookupFunction<_c_glDrawArrays, _dart_glDrawArrays>('glDrawArrays', isLeaf: true))(
       mode,
       first,
       count,
@@ -937,7 +937,7 @@ class LibOpenGLES {
   ) {
     return (_glDrawElements ??=
         _dylib.lookupFunction<_c_glDrawElements, _dart_glDrawElements>(
-            'glDrawElements'))(
+            'glDrawElements', isLeaf: true))(
       mode,
       count,
       type,
@@ -951,7 +951,7 @@ class LibOpenGLES {
     int cap,
   ) {
     return (_glEnable ??=
-        _dylib.lookupFunction<_c_glEnable, _dart_glEnable>('glEnable'))(
+        _dylib.lookupFunction<_c_glEnable, _dart_glEnable>('glEnable', isLeaf: true))(
       cap,
     );
   }
@@ -963,7 +963,7 @@ class LibOpenGLES {
   ) {
     return (_glEnableVertexAttribArray ??= _dylib.lookupFunction<
         _c_glEnableVertexAttribArray,
-        _dart_glEnableVertexAttribArray>('glEnableVertexAttribArray'))(
+        _dart_glEnableVertexAttribArray>('glEnableVertexAttribArray', isLeaf: true))(
       index,
     );
   }
@@ -992,7 +992,7 @@ class LibOpenGLES {
   ) {
     return (_glFramebufferRenderbuffer ??= _dylib.lookupFunction<
         _c_glFramebufferRenderbuffer,
-        _dart_glFramebufferRenderbuffer>('glFramebufferRenderbuffer'))(
+        _dart_glFramebufferRenderbuffer>('glFramebufferRenderbuffer', isLeaf: true))(
       target,
       attachment,
       renderbuffertarget,
@@ -1011,7 +1011,7 @@ class LibOpenGLES {
   ) {
     return (_glFramebufferTexture2D ??= _dylib.lookupFunction<
         _c_glFramebufferTexture2D,
-        _dart_glFramebufferTexture2D>('glFramebufferTexture2D'))(
+        _dart_glFramebufferTexture2D>('glFramebufferTexture2D', isLeaf: true))(
       target,
       attachment,
       textarget,
@@ -1026,7 +1026,7 @@ class LibOpenGLES {
     int mode,
   ) {
     return (_glFrontFace ??= _dylib
-        .lookupFunction<_c_glFrontFace, _dart_glFrontFace>('glFrontFace'))(
+        .lookupFunction<_c_glFrontFace, _dart_glFrontFace>('glFrontFace', isLeaf: true))(
       mode,
     );
   }
@@ -1038,7 +1038,7 @@ class LibOpenGLES {
     ffi.Pointer<ffi.Uint32> buffers,
   ) {
     return (_glGenBuffers ??= _dylib
-        .lookupFunction<_c_glGenBuffers, _dart_glGenBuffers>('glGenBuffers'))(
+        .lookupFunction<_c_glGenBuffers, _dart_glGenBuffers>('glGenBuffers', isLeaf: true))(
       n,
       buffers,
     );
@@ -1051,7 +1051,7 @@ class LibOpenGLES {
   ) {
     return (_glGenerateMipmap ??=
         _dylib.lookupFunction<_c_glGenerateMipmap, _dart_glGenerateMipmap>(
-            'glGenerateMipmap'))(
+            'glGenerateMipmap', isLeaf: true))(
       target,
     );
   }
@@ -1064,7 +1064,7 @@ class LibOpenGLES {
   ) {
     return (_glGenFramebuffers ??=
         _dylib.lookupFunction<_c_glGenFramebuffers, _dart_glGenFramebuffers>(
-            'glGenFramebuffers'))(
+            'glGenFramebuffers', isLeaf: true))(
       n,
       framebuffers,
     );
@@ -1078,7 +1078,7 @@ class LibOpenGLES {
   ) {
     return (_glGenRenderbuffers ??=
         _dylib.lookupFunction<_c_glGenRenderbuffers, _dart_glGenRenderbuffers>(
-            'glGenRenderbuffers'))(
+            'glGenRenderbuffers', isLeaf: true))(
       n,
       renderbuffers,
     );
@@ -1092,7 +1092,7 @@ class LibOpenGLES {
   ) {
     return (_glGenTextures ??=
         _dylib.lookupFunction<_c_glGenTextures, _dart_glGenTextures>(
-            'glGenTextures'))(
+            'glGenTextures', isLeaf: true))(
       n,
       textures,
     );
@@ -1111,7 +1111,7 @@ class LibOpenGLES {
   ) {
     return (_glGetActiveAttrib ??=
         _dylib.lookupFunction<_c_glGetActiveAttrib, _dart_glGetActiveAttrib>(
-            'glGetActiveAttrib'))(
+            'glGetActiveAttrib', isLeaf: true))(
       program,
       index,
       bufSize,
@@ -1135,7 +1135,7 @@ class LibOpenGLES {
   ) {
     return (_glGetActiveUniform ??=
         _dylib.lookupFunction<_c_glGetActiveUniform, _dart_glGetActiveUniform>(
-            'glGetActiveUniform'))(
+            'glGetActiveUniform', isLeaf: true))(
       program,
       index,
       bufSize,
@@ -1156,7 +1156,7 @@ class LibOpenGLES {
   ) {
     return (_glGetAttachedShaders ??= _dylib.lookupFunction<
         _c_glGetAttachedShaders,
-        _dart_glGetAttachedShaders>('glGetAttachedShaders'))(
+        _dart_glGetAttachedShaders>('glGetAttachedShaders', isLeaf: true))(
       program,
       maxCount,
       count,
@@ -1172,7 +1172,7 @@ class LibOpenGLES {
   ) {
     return (_glGetAttribLocation ??= _dylib.lookupFunction<
         _c_glGetAttribLocation,
-        _dart_glGetAttribLocation>('glGetAttribLocation'))(
+        _dart_glGetAttribLocation>('glGetAttribLocation', isLeaf: true))(
       program,
       name,
     );
@@ -1186,7 +1186,7 @@ class LibOpenGLES {
   ) {
     return (_glGetBooleanv ??=
         _dylib.lookupFunction<_c_glGetBooleanv, _dart_glGetBooleanv>(
-            'glGetBooleanv'))(
+            'glGetBooleanv', isLeaf: true))(
       pname,
       data,
     );
@@ -1201,7 +1201,7 @@ class LibOpenGLES {
   ) {
     return (_glGetBufferParameteriv ??= _dylib.lookupFunction<
         _c_glGetBufferParameteriv,
-        _dart_glGetBufferParameteriv>('glGetBufferParameteriv'))(
+        _dart_glGetBufferParameteriv>('glGetBufferParameteriv', isLeaf: true))(
       target,
       pname,
       params,
@@ -1211,7 +1211,7 @@ class LibOpenGLES {
   _dart_glGetBufferParameteriv? _glGetBufferParameteriv;
 
   int glGetError() {
-    return (_glGetError ??= _dylib.lookupFunction<_c_glGetError, _dart_glGetError>('glGetError'))();
+    return (_glGetError ??= _dylib.lookupFunction<_c_glGetError, _dart_glGetError>('glGetError', isLeaf: true))();
   }
 
   _dart_glGetError? _glGetError;
@@ -1221,7 +1221,7 @@ class LibOpenGLES {
     ffi.Pointer<ffi.Float> data,
   ) {
     return (_glGetFloatv ??= _dylib
-        .lookupFunction<_c_glGetFloatv, _dart_glGetFloatv>('glGetFloatv'))(
+        .lookupFunction<_c_glGetFloatv, _dart_glGetFloatv>('glGetFloatv', isLeaf: true))(
       pname,
       data,
     );
@@ -1238,7 +1238,7 @@ class LibOpenGLES {
     return (_glGetFramebufferAttachmentParameteriv ??= _dylib.lookupFunction<
             _c_glGetFramebufferAttachmentParameteriv,
             _dart_glGetFramebufferAttachmentParameteriv>(
-        'glGetFramebufferAttachmentParameteriv'))(
+        'glGetFramebufferAttachmentParameteriv', isLeaf: true))(
       target,
       attachment,
       pname,
@@ -1255,7 +1255,7 @@ class LibOpenGLES {
   ) {
     return (_glGetIntegerv ??=
         _dylib.lookupFunction<_c_glGetIntegerv, _dart_glGetIntegerv>(
-            'glGetIntegerv'))(
+            'glGetIntegerv', isLeaf: true))(
       pname,
       data,
     );
@@ -1304,7 +1304,7 @@ class LibOpenGLES {
   ) {
     return (_glGetRenderbufferParameteriv ??= _dylib.lookupFunction<
         _c_glGetRenderbufferParameteriv,
-        _dart_glGetRenderbufferParameteriv>('glGetRenderbufferParameteriv'))(
+        _dart_glGetRenderbufferParameteriv>('glGetRenderbufferParameteriv', isLeaf: true))(
       target,
       pname,
       params,
@@ -1355,7 +1355,7 @@ class LibOpenGLES {
   ) {
     return (_glGetShaderPrecisionFormat ??= _dylib.lookupFunction<
         _c_glGetShaderPrecisionFormat,
-        _dart_glGetShaderPrecisionFormat>('glGetShaderPrecisionFormat'))(
+        _dart_glGetShaderPrecisionFormat>('glGetShaderPrecisionFormat', isLeaf: true))(
       shadertype,
       precisiontype,
       range,
@@ -1373,7 +1373,7 @@ class LibOpenGLES {
   ) {
     return (_glGetShaderSource ??=
         _dylib.lookupFunction<_c_glGetShaderSource, _dart_glGetShaderSource>(
-            'glGetShaderSource'))(
+            'glGetShaderSource', isLeaf: true))(
       shader,
       bufSize,
       length,
@@ -1387,7 +1387,7 @@ class LibOpenGLES {
     int name,
   ) {
     return (_glGetString ??= _dylib
-        .lookupFunction<_c_glGetString, _dart_glGetString>('glGetString'))(
+        .lookupFunction<_c_glGetString, _dart_glGetString>('glGetString', isLeaf: true))(
       name,
     );
   }
@@ -1401,7 +1401,7 @@ class LibOpenGLES {
   ) {
     return (_glGetTexParameterfv ??= _dylib.lookupFunction<
         _c_glGetTexParameterfv,
-        _dart_glGetTexParameterfv>('glGetTexParameterfv'))(
+        _dart_glGetTexParameterfv>('glGetTexParameterfv', isLeaf: true))(
       target,
       pname,
       params,
@@ -1417,7 +1417,7 @@ class LibOpenGLES {
   ) {
     return (_glGetTexParameteriv ??= _dylib.lookupFunction<
         _c_glGetTexParameteriv,
-        _dart_glGetTexParameteriv>('glGetTexParameteriv'))(
+        _dart_glGetTexParameteriv>('glGetTexParameteriv', isLeaf: true))(
       target,
       pname,
       params,
@@ -1433,7 +1433,7 @@ class LibOpenGLES {
   ) {
     return (_glGetUniformfv ??=
         _dylib.lookupFunction<_c_glGetUniformfv, _dart_glGetUniformfv>(
-            'glGetUniformfv'))(
+            'glGetUniformfv', isLeaf: true))(
       program,
       location,
       params,
@@ -1449,7 +1449,7 @@ class LibOpenGLES {
   ) {
     return (_glGetUniformiv ??=
         _dylib.lookupFunction<_c_glGetUniformiv, _dart_glGetUniformiv>(
-            'glGetUniformiv'))(
+            'glGetUniformiv', isLeaf: true))(
       program,
       location,
       params,
@@ -1464,7 +1464,7 @@ class LibOpenGLES {
   ) {
     return (_glGetUniformLocation ??= _dylib.lookupFunction<
         _c_glGetUniformLocation,
-        _dart_glGetUniformLocation>('glGetUniformLocation'))(
+        _dart_glGetUniformLocation>('glGetUniformLocation', isLeaf: true))(
       program,
       name,
     );
@@ -1479,7 +1479,7 @@ class LibOpenGLES {
   ) {
     return (_glGetVertexAttribfv ??= _dylib.lookupFunction<
         _c_glGetVertexAttribfv,
-        _dart_glGetVertexAttribfv>('glGetVertexAttribfv'))(
+        _dart_glGetVertexAttribfv>('glGetVertexAttribfv', isLeaf: true))(
       index,
       pname,
       params,
@@ -1495,7 +1495,7 @@ class LibOpenGLES {
   ) {
     return (_glGetVertexAttribiv ??= _dylib.lookupFunction<
         _c_glGetVertexAttribiv,
-        _dart_glGetVertexAttribiv>('glGetVertexAttribiv'))(
+        _dart_glGetVertexAttribiv>('glGetVertexAttribiv', isLeaf: true))(
       index,
       pname,
       params,
@@ -1511,7 +1511,7 @@ class LibOpenGLES {
   ) {
     return (_glGetVertexAttribPointerv ??= _dylib.lookupFunction<
         _c_glGetVertexAttribPointerv,
-        _dart_glGetVertexAttribPointerv>('glGetVertexAttribPointerv'))(
+        _dart_glGetVertexAttribPointerv>('glGetVertexAttribPointerv', isLeaf: true))(
       index,
       pname,
       pointer,
@@ -1525,7 +1525,7 @@ class LibOpenGLES {
     int mode,
   ) {
     return (_glHint ??=
-        _dylib.lookupFunction<_c_glHint, _dart_glHint>('glHint'))(
+        _dylib.lookupFunction<_c_glHint, _dart_glHint>('glHint', isLeaf: true))(
       target,
       mode,
     );
@@ -1537,7 +1537,7 @@ class LibOpenGLES {
     int buffer,
   ) {
     return (_glIsBuffer ??=
-        _dylib.lookupFunction<_c_glIsBuffer, _dart_glIsBuffer>('glIsBuffer'))(
+        _dylib.lookupFunction<_c_glIsBuffer, _dart_glIsBuffer>('glIsBuffer', isLeaf: true))(
       buffer,
     );
   }
@@ -1548,7 +1548,7 @@ class LibOpenGLES {
     int cap,
   ) {
     return (_glIsEnabled ??= _dylib
-        .lookupFunction<_c_glIsEnabled, _dart_glIsEnabled>('glIsEnabled'))(
+        .lookupFunction<_c_glIsEnabled, _dart_glIsEnabled>('glIsEnabled', isLeaf: true))(
       cap,
     );
   }
@@ -1560,7 +1560,7 @@ class LibOpenGLES {
   ) {
     return (_glIsFramebuffer ??=
         _dylib.lookupFunction<_c_glIsFramebuffer, _dart_glIsFramebuffer>(
-            'glIsFramebuffer'))(
+            'glIsFramebuffer', isLeaf: true))(
       framebuffer,
     );
   }
@@ -1571,7 +1571,7 @@ class LibOpenGLES {
     int program,
   ) {
     return (_glIsProgram ??= _dylib
-        .lookupFunction<_c_glIsProgram, _dart_glIsProgram>('glIsProgram'))(
+        .lookupFunction<_c_glIsProgram, _dart_glIsProgram>('glIsProgram', isLeaf: true))(
       program,
     );
   }
@@ -1583,7 +1583,7 @@ class LibOpenGLES {
   ) {
     return (_glIsRenderbuffer ??=
         _dylib.lookupFunction<_c_glIsRenderbuffer, _dart_glIsRenderbuffer>(
-            'glIsRenderbuffer'))(
+            'glIsRenderbuffer', isLeaf: true))(
       renderbuffer,
     );
   }
@@ -1594,7 +1594,7 @@ class LibOpenGLES {
     int shader,
   ) {
     return (_glIsShader ??=
-        _dylib.lookupFunction<_c_glIsShader, _dart_glIsShader>('glIsShader'))(
+        _dylib.lookupFunction<_c_glIsShader, _dart_glIsShader>('glIsShader', isLeaf: true))(
       shader,
     );
   }
@@ -1605,7 +1605,7 @@ class LibOpenGLES {
     int texture,
   ) {
     return (_glIsTexture ??= _dylib
-        .lookupFunction<_c_glIsTexture, _dart_glIsTexture>('glIsTexture'))(
+        .lookupFunction<_c_glIsTexture, _dart_glIsTexture>('glIsTexture', isLeaf: true))(
       texture,
     );
   }
@@ -1616,7 +1616,7 @@ class LibOpenGLES {
     double width,
   ) {
     return (_glLineWidth ??= _dylib
-        .lookupFunction<_c_glLineWidth, _dart_glLineWidth>('glLineWidth'))(
+        .lookupFunction<_c_glLineWidth, _dart_glLineWidth>('glLineWidth', isLeaf: true))(
       width,
     );
   }
@@ -1641,7 +1641,7 @@ class LibOpenGLES {
   ) {
     return (_glPixelStorei ??=
         _dylib.lookupFunction<_c_glPixelStorei, _dart_glPixelStorei>(
-            'glPixelStorei'))(
+            'glPixelStorei', isLeaf: true))(
       pname,
       param,
     );
@@ -1655,7 +1655,7 @@ class LibOpenGLES {
   ) {
     return (_glPolygonOffset ??=
         _dylib.lookupFunction<_c_glPolygonOffset, _dart_glPolygonOffset>(
-            'glPolygonOffset'))(
+            'glPolygonOffset', isLeaf: true))(
       factor,
       units,
     );
@@ -1760,7 +1760,7 @@ class LibOpenGLES {
   ) {
     return (_glRenderbufferStorage ??= _dylib.lookupFunction<
         _c_glRenderbufferStorage,
-        _dart_glRenderbufferStorage>('glRenderbufferStorage'))(
+        _dart_glRenderbufferStorage>('glRenderbufferStorage', isLeaf: true))(
       target,
       internalformat,
       width,
@@ -1776,7 +1776,7 @@ class LibOpenGLES {
   ) {
     return (_glSampleCoverage ??=
         _dylib.lookupFunction<_c_glSampleCoverage, _dart_glSampleCoverage>(
-            'glSampleCoverage'))(
+            'glSampleCoverage', isLeaf: true))(
       value,
       invert,
     );
@@ -1791,7 +1791,7 @@ class LibOpenGLES {
     int height,
   ) {
     return (_glScissor ??=
-        _dylib.lookupFunction<_c_glScissor, _dart_glScissor>('glScissor'))(
+        _dylib.lookupFunction<_c_glScissor, _dart_glScissor>('glScissor', isLeaf: true))(
       x,
       y,
       width,
@@ -1829,7 +1829,7 @@ class LibOpenGLES {
   ) {
     return (_glShaderSource ??=
         _dylib.lookupFunction<_c_glShaderSource, _dart_glShaderSource>(
-            'glShaderSource'))(
+            'glShaderSource', isLeaf: true))(
       shader,
       count,
       string,
@@ -1846,7 +1846,7 @@ class LibOpenGLES {
   ) {
     return (_glStencilFunc ??=
         _dylib.lookupFunction<_c_glStencilFunc, _dart_glStencilFunc>(
-            'glStencilFunc'))(
+            'glStencilFunc', isLeaf: true))(
       func,
       ref,
       mask,
@@ -1863,7 +1863,7 @@ class LibOpenGLES {
   ) {
     return (_glStencilFuncSeparate ??= _dylib.lookupFunction<
         _c_glStencilFuncSeparate,
-        _dart_glStencilFuncSeparate>('glStencilFuncSeparate'))(
+        _dart_glStencilFuncSeparate>('glStencilFuncSeparate', isLeaf: true))(
       face,
       func,
       ref,
@@ -1878,7 +1878,7 @@ class LibOpenGLES {
   ) {
     return (_glStencilMask ??=
         _dylib.lookupFunction<_c_glStencilMask, _dart_glStencilMask>(
-            'glStencilMask'))(
+            'glStencilMask', isLeaf: true))(
       mask,
     );
   }
@@ -1891,7 +1891,7 @@ class LibOpenGLES {
   ) {
     return (_glStencilMaskSeparate ??= _dylib.lookupFunction<
         _c_glStencilMaskSeparate,
-        _dart_glStencilMaskSeparate>('glStencilMaskSeparate'))(
+        _dart_glStencilMaskSeparate>('glStencilMaskSeparate', isLeaf: true))(
       face,
       mask,
     );
@@ -1905,7 +1905,7 @@ class LibOpenGLES {
     int zpass,
   ) {
     return (_glStencilOp ??= _dylib
-        .lookupFunction<_c_glStencilOp, _dart_glStencilOp>('glStencilOp'))(
+        .lookupFunction<_c_glStencilOp, _dart_glStencilOp>('glStencilOp', isLeaf: true))(
       fail,
       zfail,
       zpass,
@@ -1922,7 +1922,7 @@ class LibOpenGLES {
   ) {
     return (_glStencilOpSeparate ??= _dylib.lookupFunction<
         _c_glStencilOpSeparate,
-        _dart_glStencilOpSeparate>('glStencilOpSeparate'))(
+        _dart_glStencilOpSeparate>('glStencilOpSeparate', isLeaf: true))(
       face,
       sfail,
       dpfail,
@@ -2015,7 +2015,7 @@ class LibOpenGLES {
   ) {
     return (_glTexParameterf ??=
         _dylib.lookupFunction<_c_glTexParameterf, _dart_glTexParameterf>(
-            'glTexParameterf'))(
+            'glTexParameterf', isLeaf: true))(
       target,
       pname,
       param,
@@ -2031,7 +2031,7 @@ class LibOpenGLES {
   ) {
     return (_glTexParameterfv ??=
         _dylib.lookupFunction<_c_glTexParameterfv, _dart_glTexParameterfv>(
-            'glTexParameterfv'))(
+            'glTexParameterfv', isLeaf: true))(
       target,
       pname,
       params,
@@ -2047,7 +2047,7 @@ class LibOpenGLES {
   ) {
     return (_glTexParameteri ??=
         _dylib.lookupFunction<_c_glTexParameteri, _dart_glTexParameteri>(
-            'glTexParameteri'))(
+            'glTexParameteri', isLeaf: true))(
       target,
       pname,
       param,
@@ -2063,7 +2063,7 @@ class LibOpenGLES {
   ) {
     return (_glTexParameteriv ??=
         _dylib.lookupFunction<_c_glTexParameteriv, _dart_glTexParameteriv>(
-            'glTexParameteriv'))(
+            'glTexParameteriv', isLeaf: true))(
       target,
       pname,
       params,
@@ -2154,7 +2154,7 @@ class LibOpenGLES {
     double v0,
   ) {
     return (_glUniform1f ??= _dylib
-        .lookupFunction<_c_glUniform1f, _dart_glUniform1f>('glUniform1f'))(
+        .lookupFunction<_c_glUniform1f, _dart_glUniform1f>('glUniform1f', isLeaf: true))(
       location,
       v0,
     );
@@ -2196,7 +2196,7 @@ class LibOpenGLES {
     int v0,
   ) {
     return (_glUniform1i ??= _dylib
-        .lookupFunction<_c_glUniform1i, _dart_glUniform1i>('glUniform1i'))(
+        .lookupFunction<_c_glUniform1i, _dart_glUniform1i>('glUniform1i', isLeaf: true))(
       location,
       v0,
     );
@@ -2239,7 +2239,7 @@ class LibOpenGLES {
     double v1,
   ) {
     return (_glUniform2f ??= _dylib
-        .lookupFunction<_c_glUniform2f, _dart_glUniform2f>('glUniform2f'))(
+        .lookupFunction<_c_glUniform2f, _dart_glUniform2f>('glUniform2f', isLeaf: true))(
       location,
       v0,
       v1,
@@ -2283,7 +2283,7 @@ class LibOpenGLES {
     int v1,
   ) {
     return (_glUniform2i ??= _dylib
-        .lookupFunction<_c_glUniform2i, _dart_glUniform2i>('glUniform2i'))(
+        .lookupFunction<_c_glUniform2i, _dart_glUniform2i>('glUniform2i', isLeaf: true))(
       location,
       v0,
       v1,
@@ -2327,7 +2327,7 @@ class LibOpenGLES {
     double v1,
     double v2,
   ) {
-    return (_glUniform3f ??= _dylib.lookupFunction<_c_glUniform3f, _dart_glUniform3f>('glUniform3f'))(
+    return (_glUniform3f ??= _dylib.lookupFunction<_c_glUniform3f, _dart_glUniform3f>('glUniform3f', isLeaf: true))(
       location,
       v0,
       v1,
@@ -2373,7 +2373,7 @@ class LibOpenGLES {
     int v2,
   ) {
     return (_glUniform3i ??= _dylib
-        .lookupFunction<_c_glUniform3i, _dart_glUniform3i>('glUniform3i'))(
+        .lookupFunction<_c_glUniform3i, _dart_glUniform3i>('glUniform3i', isLeaf: true))(
       location,
       v0,
       v1,
@@ -2420,7 +2420,7 @@ class LibOpenGLES {
     double v3,
   ) {
     return (_glUniform4f ??= _dylib
-        .lookupFunction<_c_glUniform4f, _dart_glUniform4f>('glUniform4f'))(
+        .lookupFunction<_c_glUniform4f, _dart_glUniform4f>('glUniform4f', isLeaf: true))(
       location,
       v0,
       v1,
@@ -2468,7 +2468,7 @@ class LibOpenGLES {
     int v3,
   ) {
     return (_glUniform4i ??= _dylib
-        .lookupFunction<_c_glUniform4i, _dart_glUniform4i>('glUniform4i'))(
+        .lookupFunction<_c_glUniform4i, _dart_glUniform4i>('glUniform4i', isLeaf: true))(
       location,
       v0,
       v1,
@@ -2614,7 +2614,7 @@ class LibOpenGLES {
     int program,
   ) {
     return (_glUseProgram ??= _dylib
-        .lookupFunction<_c_glUseProgram, _dart_glUseProgram>('glUseProgram'))(
+        .lookupFunction<_c_glUseProgram, _dart_glUseProgram>('glUseProgram', isLeaf: true))(
       program,
     );
   }
@@ -2639,7 +2639,7 @@ class LibOpenGLES {
   ) {
     return (_glVertexAttrib1f ??=
         _dylib.lookupFunction<_c_glVertexAttrib1f, _dart_glVertexAttrib1f>(
-            'glVertexAttrib1f'))(
+            'glVertexAttrib1f', isLeaf: true))(
       index,
       x,
     );
@@ -2680,7 +2680,7 @@ class LibOpenGLES {
   ) {
     return (_glVertexAttrib2f ??=
         _dylib.lookupFunction<_c_glVertexAttrib2f, _dart_glVertexAttrib2f>(
-            'glVertexAttrib2f'))(
+            'glVertexAttrib2f', isLeaf: true))(
       index,
       x,
       y,
@@ -2723,7 +2723,7 @@ class LibOpenGLES {
   ) {
     return (_glVertexAttrib3f ??=
         _dylib.lookupFunction<_c_glVertexAttrib3f, _dart_glVertexAttrib3f>(
-            'glVertexAttrib3f'))(
+            'glVertexAttrib3f', isLeaf: true))(
       index,
       x,
       y,
@@ -2768,7 +2768,7 @@ class LibOpenGLES {
   ) {
     return (_glVertexAttrib4f ??=
         _dylib.lookupFunction<_c_glVertexAttrib4f, _dart_glVertexAttrib4f>(
-            'glVertexAttrib4f'))(
+            'glVertexAttrib4f', isLeaf: true))(
       index,
       x,
       y,
@@ -2815,7 +2815,7 @@ class LibOpenGLES {
   ) {
     return (_glVertexAttribPointer ??= _dylib.lookupFunction<
         _c_glVertexAttribPointer,
-        _dart_glVertexAttribPointer>('glVertexAttribPointer'))(
+        _dart_glVertexAttribPointer>('glVertexAttribPointer', isLeaf: true))(
       index,
       size,
       type,
@@ -2834,7 +2834,7 @@ class LibOpenGLES {
     int height,
   ) {
     return (_glViewport ??=
-        _dylib.lookupFunction<_c_glViewport, _dart_glViewport>('glViewport'))(
+        _dylib.lookupFunction<_c_glViewport, _dart_glViewport>('glViewport', isLeaf: true))(
       x,
       y,
       width,
@@ -2848,7 +2848,7 @@ class LibOpenGLES {
     int src,
   ) {
     return (_glReadBuffer ??= _dylib
-        .lookupFunction<_c_glReadBuffer, _dart_glReadBuffer>('glReadBuffer'))(
+        .lookupFunction<_c_glReadBuffer, _dart_glReadBuffer>('glReadBuffer', isLeaf: true))(
       src,
     );
   }
@@ -2865,7 +2865,7 @@ class LibOpenGLES {
   ) {
     return (_glDrawRangeElements ??= _dylib.lookupFunction<
         _c_glDrawRangeElements,
-        _dart_glDrawRangeElements>('glDrawRangeElements'))(
+        _dart_glDrawRangeElements>('glDrawRangeElements', isLeaf: true))(
       mode,
       start,
       end,
@@ -3036,7 +3036,7 @@ class LibOpenGLES {
   ) {
     return (_glCopyTexSubImage3D ??= _dylib.lookupFunction<
         _c_glCopyTexSubImage3D,
-        _dart_glCopyTexSubImage3D>('glCopyTexSubImage3D'))(
+        _dart_glCopyTexSubImage3D>('glCopyTexSubImage3D', isLeaf: true))(
       target,
       level,
       xoffset,
@@ -3218,7 +3218,7 @@ class LibOpenGLES {
     ffi.Pointer<ffi.Uint32> ids,
   ) {
     return (_glGenQueries ??= _dylib
-        .lookupFunction<_c_glGenQueries, _dart_glGenQueries>('glGenQueries'))(
+        .lookupFunction<_c_glGenQueries, _dart_glGenQueries>('glGenQueries', isLeaf: true))(
       n,
       ids,
     );
@@ -3232,7 +3232,7 @@ class LibOpenGLES {
   ) {
     return (_glDeleteQueries ??=
         _dylib.lookupFunction<_c_glDeleteQueries, _dart_glDeleteQueries>(
-            'glDeleteQueries'))(
+            'glDeleteQueries', isLeaf: true))(
       n,
       ids,
     );
@@ -3244,7 +3244,7 @@ class LibOpenGLES {
     int id,
   ) {
     return (_glIsQuery ??=
-        _dylib.lookupFunction<_c_glIsQuery, _dart_glIsQuery>('glIsQuery'))(
+        _dylib.lookupFunction<_c_glIsQuery, _dart_glIsQuery>('glIsQuery', isLeaf: true))(
       id,
     );
   }
@@ -3256,7 +3256,7 @@ class LibOpenGLES {
     int id,
   ) {
     return (_glBeginQuery ??= _dylib
-        .lookupFunction<_c_glBeginQuery, _dart_glBeginQuery>('glBeginQuery'))(
+        .lookupFunction<_c_glBeginQuery, _dart_glBeginQuery>('glBeginQuery', isLeaf: true))(
       target,
       id,
     );
@@ -3268,7 +3268,7 @@ class LibOpenGLES {
     int target,
   ) {
     return (_glEndQuery ??=
-        _dylib.lookupFunction<_c_glEndQuery, _dart_glEndQuery>('glEndQuery'))(
+        _dylib.lookupFunction<_c_glEndQuery, _dart_glEndQuery>('glEndQuery', isLeaf: true))(
       target,
     );
   }
@@ -3281,7 +3281,7 @@ class LibOpenGLES {
     ffi.Pointer<ffi.Int32> params,
   ) {
     return (_glGetQueryiv ??= _dylib
-        .lookupFunction<_c_glGetQueryiv, _dart_glGetQueryiv>('glGetQueryiv'))(
+        .lookupFunction<_c_glGetQueryiv, _dart_glGetQueryiv>('glGetQueryiv', isLeaf: true))(
       target,
       pname,
       params,
@@ -3325,7 +3325,7 @@ class LibOpenGLES {
   ) {
     return (_glGetBufferPointerv ??= _dylib.lookupFunction<
         _c_glGetBufferPointerv,
-        _dart_glGetBufferPointerv>('glGetBufferPointerv'))(
+        _dart_glGetBufferPointerv>('glGetBufferPointerv', isLeaf: true))(
       target,
       pname,
       params,
@@ -3368,7 +3368,7 @@ class LibOpenGLES {
   ) {
     return (_glUniformMatrix2x3fv ??= _dylib.lookupFunction<
         _c_glUniformMatrix2x3fv,
-        _dart_glUniformMatrix2x3fv>('glUniformMatrix2x3fv'))(
+        _dart_glUniformMatrix2x3fv>('glUniformMatrix2x3fv', isLeaf: true))(
       location,
       count,
       transpose,
@@ -3386,7 +3386,7 @@ class LibOpenGLES {
   ) {
     return (_glUniformMatrix3x2fv ??= _dylib.lookupFunction<
         _c_glUniformMatrix3x2fv,
-        _dart_glUniformMatrix3x2fv>('glUniformMatrix3x2fv'))(
+        _dart_glUniformMatrix3x2fv>('glUniformMatrix3x2fv', isLeaf: true))(
       location,
       count,
       transpose,
@@ -3404,7 +3404,7 @@ class LibOpenGLES {
   ) {
     return (_glUniformMatrix2x4fv ??= _dylib.lookupFunction<
         _c_glUniformMatrix2x4fv,
-        _dart_glUniformMatrix2x4fv>('glUniformMatrix2x4fv'))(
+        _dart_glUniformMatrix2x4fv>('glUniformMatrix2x4fv', isLeaf: true))(
       location,
       count,
       transpose,
@@ -3422,7 +3422,7 @@ class LibOpenGLES {
   ) {
     return (_glUniformMatrix4x2fv ??= _dylib.lookupFunction<
         _c_glUniformMatrix4x2fv,
-        _dart_glUniformMatrix4x2fv>('glUniformMatrix4x2fv'))(
+        _dart_glUniformMatrix4x2fv>('glUniformMatrix4x2fv', isLeaf: true))(
       location,
       count,
       transpose,
@@ -3440,7 +3440,7 @@ class LibOpenGLES {
   ) {
     return (_glUniformMatrix3x4fv ??= _dylib.lookupFunction<
         _c_glUniformMatrix3x4fv,
-        _dart_glUniformMatrix3x4fv>('glUniformMatrix3x4fv'))(
+        _dart_glUniformMatrix3x4fv>('glUniformMatrix3x4fv', isLeaf: true))(
       location,
       count,
       transpose,
@@ -3458,7 +3458,7 @@ class LibOpenGLES {
   ) {
     return (_glUniformMatrix4x3fv ??= _dylib.lookupFunction<
         _c_glUniformMatrix4x3fv,
-        _dart_glUniformMatrix4x3fv>('glUniformMatrix4x3fv'))(
+        _dart_glUniformMatrix4x3fv>('glUniformMatrix4x3fv', isLeaf: true))(
       location,
       count,
       transpose,
@@ -3482,7 +3482,7 @@ class LibOpenGLES {
   ) {
     return (_glBlitFramebuffer ??=
         _dylib.lookupFunction<_c_glBlitFramebuffer, _dart_glBlitFramebuffer>(
-            'glBlitFramebuffer'))(
+            'glBlitFramebuffer', isLeaf: true))(
       srcX0,
       srcY0,
       srcX1,
@@ -3508,7 +3508,7 @@ class LibOpenGLES {
     return (_glRenderbufferStorageMultisample ??= _dylib.lookupFunction<
             _c_glRenderbufferStorageMultisample,
             _dart_glRenderbufferStorageMultisample>(
-        'glRenderbufferStorageMultisample'))(
+        'glRenderbufferStorageMultisample', isLeaf: true))(
       target,
       samples,
       internalformat,
@@ -3528,7 +3528,7 @@ class LibOpenGLES {
   ) {
     return (_glFramebufferTextureLayer ??= _dylib.lookupFunction<
         _c_glFramebufferTextureLayer,
-        _dart_glFramebufferTextureLayer>('glFramebufferTextureLayer'))(
+        _dart_glFramebufferTextureLayer>('glFramebufferTextureLayer', isLeaf: true))(
       target,
       attachment,
       texture,
@@ -3578,7 +3578,7 @@ class LibOpenGLES {
   ) {
     return (_glBindVertexArray ??=
         _dylib.lookupFunction<_c_glBindVertexArray, _dart_glBindVertexArray>(
-            'glBindVertexArray'))(
+            'glBindVertexArray', isLeaf: true))(
       array,
     );
   }
@@ -3617,7 +3617,7 @@ class LibOpenGLES {
   ) {
     return (_glGenVertexArrays ??=
         _dylib.lookupFunction<_c_glGenVertexArrays, _dart_glGenVertexArrays>(
-            'glGenVertexArrays'))(
+            'glGenVertexArrays', isLeaf: true))(
       n,
       arrays,
     );
@@ -3630,7 +3630,7 @@ class LibOpenGLES {
   ) {
     return (_glIsVertexArray ??=
         _dylib.lookupFunction<_c_glIsVertexArray, _dart_glIsVertexArray>(
-            'glIsVertexArray'))(
+            'glIsVertexArray', isLeaf: true))(
       array,
     );
   }
@@ -3644,7 +3644,7 @@ class LibOpenGLES {
   ) {
     return (_glGetIntegeri_v ??=
         _dylib.lookupFunction<_c_glGetIntegeri_v, _dart_glGetIntegeri_v>(
-            'glGetIntegeri_v'))(
+            'glGetIntegeri_v', isLeaf: true))(
       target,
       index,
       data,
@@ -3658,7 +3658,7 @@ class LibOpenGLES {
   ) {
     return (_glBeginTransformFeedback ??= _dylib.lookupFunction<
         _c_glBeginTransformFeedback,
-        _dart_glBeginTransformFeedback>('glBeginTransformFeedback'))(
+        _dart_glBeginTransformFeedback>('glBeginTransformFeedback', isLeaf: true))(
       primitiveMode,
     );
   }
@@ -3668,7 +3668,7 @@ class LibOpenGLES {
   void glEndTransformFeedback() {
     return (_glEndTransformFeedback ??= _dylib.lookupFunction<
         _c_glEndTransformFeedback,
-        _dart_glEndTransformFeedback>('glEndTransformFeedback'))();
+        _dart_glEndTransformFeedback>('glEndTransformFeedback', isLeaf: true))();
   }
 
   _dart_glEndTransformFeedback? _glEndTransformFeedback;
@@ -3682,7 +3682,7 @@ class LibOpenGLES {
   ) {
     return (_glBindBufferRange ??=
         _dylib.lookupFunction<_c_glBindBufferRange, _dart_glBindBufferRange>(
-            'glBindBufferRange'))(
+            'glBindBufferRange', isLeaf: true))(
       target,
       index,
       buffer,
@@ -3700,7 +3700,7 @@ class LibOpenGLES {
   ) {
     return (_glBindBufferBase ??=
         _dylib.lookupFunction<_c_glBindBufferBase, _dart_glBindBufferBase>(
-            'glBindBufferBase'))(
+            'glBindBufferBase', isLeaf: true))(
       target,
       index,
       buffer,
@@ -3717,7 +3717,7 @@ class LibOpenGLES {
   ) {
     return (_glTransformFeedbackVaryings ??= _dylib.lookupFunction<
         _c_glTransformFeedbackVaryings,
-        _dart_glTransformFeedbackVaryings>('glTransformFeedbackVaryings'))(
+        _dart_glTransformFeedbackVaryings>('glTransformFeedbackVaryings', isLeaf: true))(
       program,
       count,
       varyings,
@@ -3738,7 +3738,7 @@ class LibOpenGLES {
   ) {
     return (_glGetTransformFeedbackVarying ??= _dylib.lookupFunction<
         _c_glGetTransformFeedbackVarying,
-        _dart_glGetTransformFeedbackVarying>('glGetTransformFeedbackVarying'))(
+        _dart_glGetTransformFeedbackVarying>('glGetTransformFeedbackVarying', isLeaf: true))(
       program,
       index,
       bufSize,
@@ -3760,7 +3760,7 @@ class LibOpenGLES {
   ) {
     return (_glVertexAttribIPointer ??= _dylib.lookupFunction<
         _c_glVertexAttribIPointer,
-        _dart_glVertexAttribIPointer>('glVertexAttribIPointer'))(
+        _dart_glVertexAttribIPointer>('glVertexAttribIPointer', isLeaf: true))(
       index,
       size,
       type,
@@ -3778,7 +3778,7 @@ class LibOpenGLES {
   ) {
     return (_glGetVertexAttribIiv ??= _dylib.lookupFunction<
         _c_glGetVertexAttribIiv,
-        _dart_glGetVertexAttribIiv>('glGetVertexAttribIiv'))(
+        _dart_glGetVertexAttribIiv>('glGetVertexAttribIiv', isLeaf: true))(
       index,
       pname,
       params,
@@ -3794,7 +3794,7 @@ class LibOpenGLES {
   ) {
     return (_glGetVertexAttribIuiv ??= _dylib.lookupFunction<
         _c_glGetVertexAttribIuiv,
-        _dart_glGetVertexAttribIuiv>('glGetVertexAttribIuiv'))(
+        _dart_glGetVertexAttribIuiv>('glGetVertexAttribIuiv', isLeaf: true))(
       index,
       pname,
       params,
@@ -3812,7 +3812,7 @@ class LibOpenGLES {
   ) {
     return (_glVertexAttribI4i ??=
         _dylib.lookupFunction<_c_glVertexAttribI4i, _dart_glVertexAttribI4i>(
-            'glVertexAttribI4i'))(
+            'glVertexAttribI4i', isLeaf: true))(
       index,
       x,
       y,
@@ -3832,7 +3832,7 @@ class LibOpenGLES {
   ) {
     return (_glVertexAttribI4ui ??=
         _dylib.lookupFunction<_c_glVertexAttribI4ui, _dart_glVertexAttribI4ui>(
-            'glVertexAttribI4ui'))(
+            'glVertexAttribI4ui', isLeaf: true))(
       index,
       x,
       y,
@@ -3849,7 +3849,7 @@ class LibOpenGLES {
   ) {
     return (_glVertexAttribI4iv ??=
         _dylib.lookupFunction<_c_glVertexAttribI4iv, _dart_glVertexAttribI4iv>(
-            'glVertexAttribI4iv'))(
+            'glVertexAttribI4iv', isLeaf: true))(
       index,
       v,
     );
@@ -3863,7 +3863,7 @@ class LibOpenGLES {
   ) {
     return (_glVertexAttribI4uiv ??= _dylib.lookupFunction<
         _c_glVertexAttribI4uiv,
-        _dart_glVertexAttribI4uiv>('glVertexAttribI4uiv'))(
+        _dart_glVertexAttribI4uiv>('glVertexAttribI4uiv', isLeaf: true))(
       index,
       v,
     );
@@ -3878,7 +3878,7 @@ class LibOpenGLES {
   ) {
     return (_glGetUniformuiv ??=
         _dylib.lookupFunction<_c_glGetUniformuiv, _dart_glGetUniformuiv>(
-            'glGetUniformuiv'))(
+            'glGetUniformuiv', isLeaf: true))(
       program,
       location,
       params,
@@ -3893,7 +3893,7 @@ class LibOpenGLES {
   ) {
     return (_glGetFragDataLocation ??= _dylib.lookupFunction<
         _c_glGetFragDataLocation,
-        _dart_glGetFragDataLocation>('glGetFragDataLocation'))(
+        _dart_glGetFragDataLocation>('glGetFragDataLocation', isLeaf: true))(
       program,
       name,
     );
@@ -3906,7 +3906,7 @@ class LibOpenGLES {
     int v0,
   ) {
     return (_glUniform1ui ??= _dylib
-        .lookupFunction<_c_glUniform1ui, _dart_glUniform1ui>('glUniform1ui'))(
+        .lookupFunction<_c_glUniform1ui, _dart_glUniform1ui>('glUniform1ui', isLeaf: true))(
       location,
       v0,
     );
@@ -3920,7 +3920,7 @@ class LibOpenGLES {
     int v1,
   ) {
     return (_glUniform2ui ??= _dylib
-        .lookupFunction<_c_glUniform2ui, _dart_glUniform2ui>('glUniform2ui'))(
+        .lookupFunction<_c_glUniform2ui, _dart_glUniform2ui>('glUniform2ui', isLeaf: true))(
       location,
       v0,
       v1,
@@ -3936,7 +3936,7 @@ class LibOpenGLES {
     int v2,
   ) {
     return (_glUniform3ui ??= _dylib
-        .lookupFunction<_c_glUniform3ui, _dart_glUniform3ui>('glUniform3ui'))(
+        .lookupFunction<_c_glUniform3ui, _dart_glUniform3ui>('glUniform3ui', isLeaf: true))(
       location,
       v0,
       v1,
@@ -3954,7 +3954,7 @@ class LibOpenGLES {
     int v3,
   ) {
     return (_glUniform4ui ??= _dylib
-        .lookupFunction<_c_glUniform4ui, _dart_glUniform4ui>('glUniform4ui'))(
+        .lookupFunction<_c_glUniform4ui, _dart_glUniform4ui>('glUniform4ui', isLeaf: true))(
       location,
       v0,
       v1,
@@ -4092,7 +4092,7 @@ class LibOpenGLES {
   ) {
     return (_glClearBufferiv ??=
         _dylib.lookupFunction<_c_glClearBufferiv, _dart_glClearBufferiv>(
-            'glClearBufferiv'))(
+            'glClearBufferiv', isLeaf: true))(
       buffer,
       drawbuffer,
       value,
@@ -4108,7 +4108,7 @@ class LibOpenGLES {
   ) {
     return (_glClearBufferuiv ??=
         _dylib.lookupFunction<_c_glClearBufferuiv, _dart_glClearBufferuiv>(
-            'glClearBufferuiv'))(
+            'glClearBufferuiv', isLeaf: true))(
       buffer,
       drawbuffer,
       value,
@@ -4124,7 +4124,7 @@ class LibOpenGLES {
   ) {
     return (_glClearBufferfv ??=
         _dylib.lookupFunction<_c_glClearBufferfv, _dart_glClearBufferfv>(
-            'glClearBufferfv'))(
+            'glClearBufferfv', isLeaf: true))(
       buffer,
       drawbuffer,
       value,
@@ -4141,7 +4141,7 @@ class LibOpenGLES {
   ) {
     return (_glClearBufferfi ??=
         _dylib.lookupFunction<_c_glClearBufferfi, _dart_glClearBufferfi>(
-            'glClearBufferfi'))(
+            'glClearBufferfi', isLeaf: true))(
       buffer,
       drawbuffer,
       depth,
@@ -4156,7 +4156,7 @@ class LibOpenGLES {
     int index,
   ) {
     return (_glGetStringi ??= _dylib
-        .lookupFunction<_c_glGetStringi, _dart_glGetStringi>('glGetStringi'))(
+        .lookupFunction<_c_glGetStringi, _dart_glGetStringi>('glGetStringi', isLeaf: true))(
       name,
       index,
     );
@@ -4173,7 +4173,7 @@ class LibOpenGLES {
   ) {
     return (_glCopyBufferSubData ??= _dylib.lookupFunction<
         _c_glCopyBufferSubData,
-        _dart_glCopyBufferSubData>('glCopyBufferSubData'))(
+        _dart_glCopyBufferSubData>('glCopyBufferSubData', isLeaf: true))(
       readTarget,
       writeTarget,
       readOffset,
@@ -4192,7 +4192,7 @@ class LibOpenGLES {
   ) {
     return (_glGetUniformIndices ??= _dylib.lookupFunction<
         _c_glGetUniformIndices,
-        _dart_glGetUniformIndices>('glGetUniformIndices'))(
+        _dart_glGetUniformIndices>('glGetUniformIndices', isLeaf: true))(
       program,
       uniformCount,
       uniformNames,
@@ -4211,7 +4211,7 @@ class LibOpenGLES {
   ) {
     return (_glGetActiveUniformsiv ??= _dylib.lookupFunction<
         _c_glGetActiveUniformsiv,
-        _dart_glGetActiveUniformsiv>('glGetActiveUniformsiv'))(
+        _dart_glGetActiveUniformsiv>('glGetActiveUniformsiv', isLeaf: true))(
       program,
       uniformCount,
       uniformIndices,
@@ -4228,7 +4228,7 @@ class LibOpenGLES {
   ) {
     return (_glGetUniformBlockIndex ??= _dylib.lookupFunction<
         _c_glGetUniformBlockIndex,
-        _dart_glGetUniformBlockIndex>('glGetUniformBlockIndex'))(
+        _dart_glGetUniformBlockIndex>('glGetUniformBlockIndex', isLeaf: true))(
       program,
       uniformBlockName,
     );
@@ -4244,7 +4244,7 @@ class LibOpenGLES {
   ) {
     return (_glGetActiveUniformBlockiv ??= _dylib.lookupFunction<
         _c_glGetActiveUniformBlockiv,
-        _dart_glGetActiveUniformBlockiv>('glGetActiveUniformBlockiv'))(
+        _dart_glGetActiveUniformBlockiv>('glGetActiveUniformBlockiv', isLeaf: true))(
       program,
       uniformBlockIndex,
       pname,
@@ -4263,7 +4263,7 @@ class LibOpenGLES {
   ) {
     return (_glGetActiveUniformBlockName ??= _dylib.lookupFunction<
         _c_glGetActiveUniformBlockName,
-        _dart_glGetActiveUniformBlockName>('glGetActiveUniformBlockName'))(
+        _dart_glGetActiveUniformBlockName>('glGetActiveUniformBlockName', isLeaf: true))(
       program,
       uniformBlockIndex,
       bufSize,
@@ -4281,7 +4281,7 @@ class LibOpenGLES {
   ) {
     return (_glUniformBlockBinding ??= _dylib.lookupFunction<
         _c_glUniformBlockBinding,
-        _dart_glUniformBlockBinding>('glUniformBlockBinding'))(
+        _dart_glUniformBlockBinding>('glUniformBlockBinding', isLeaf: true))(
       program,
       uniformBlockIndex,
       uniformBlockBinding,
@@ -4298,7 +4298,7 @@ class LibOpenGLES {
   ) {
     return (_glDrawArraysInstanced ??= _dylib.lookupFunction<
         _c_glDrawArraysInstanced,
-        _dart_glDrawArraysInstanced>('glDrawArraysInstanced'))(
+        _dart_glDrawArraysInstanced>('glDrawArraysInstanced', isLeaf: true))(
       mode,
       first,
       count,
@@ -4317,7 +4317,7 @@ class LibOpenGLES {
   ) {
     return (_glDrawElementsInstanced ??= _dylib.lookupFunction<
         _c_glDrawElementsInstanced,
-        _dart_glDrawElementsInstanced>('glDrawElementsInstanced'))(
+        _dart_glDrawElementsInstanced>('glDrawElementsInstanced', isLeaf: true))(
       mode,
       count,
       type,
@@ -4345,7 +4345,7 @@ class LibOpenGLES {
     ffi.Pointer<__GLsync> sync_1,
   ) {
     return (_glIsSync ??=
-        _dylib.lookupFunction<_c_glIsSync, _dart_glIsSync>('glIsSync'))(
+        _dylib.lookupFunction<_c_glIsSync, _dart_glIsSync>('glIsSync', isLeaf: true))(
       sync_1,
     );
   }
@@ -4356,7 +4356,7 @@ class LibOpenGLES {
     ffi.Pointer<__GLsync> sync_1,
   ) {
     return (_glDeleteSync ??= _dylib
-        .lookupFunction<_c_glDeleteSync, _dart_glDeleteSync>('glDeleteSync'))(
+        .lookupFunction<_c_glDeleteSync, _dart_glDeleteSync>('glDeleteSync', isLeaf: true))(
       sync_1,
     );
   }
@@ -4400,7 +4400,7 @@ class LibOpenGLES {
   ) {
     return (_glGetInteger64v ??=
         _dylib.lookupFunction<_c_glGetInteger64v, _dart_glGetInteger64v>(
-            'glGetInteger64v'))(
+            'glGetInteger64v', isLeaf: true))(
       pname,
       data,
     );
@@ -4416,7 +4416,7 @@ class LibOpenGLES {
     ffi.Pointer<ffi.Int32> values,
   ) {
     return (_glGetSynciv ??= _dylib
-        .lookupFunction<_c_glGetSynciv, _dart_glGetSynciv>('glGetSynciv'))(
+        .lookupFunction<_c_glGetSynciv, _dart_glGetSynciv>('glGetSynciv', isLeaf: true))(
       sync_1,
       pname,
       bufSize,
@@ -4434,7 +4434,7 @@ class LibOpenGLES {
   ) {
     return (_glGetInteger64i_v ??=
         _dylib.lookupFunction<_c_glGetInteger64i_v, _dart_glGetInteger64i_v>(
-            'glGetInteger64i_v'))(
+            'glGetInteger64i_v', isLeaf: true))(
       target,
       index,
       data,
@@ -4450,7 +4450,7 @@ class LibOpenGLES {
   ) {
     return (_glGetBufferParameteri64v ??= _dylib.lookupFunction<
         _c_glGetBufferParameteri64v,
-        _dart_glGetBufferParameteri64v>('glGetBufferParameteri64v'))(
+        _dart_glGetBufferParameteri64v>('glGetBufferParameteri64v', isLeaf: true))(
       target,
       pname,
       params,
@@ -4465,7 +4465,7 @@ class LibOpenGLES {
   ) {
     return (_glGenSamplers ??=
         _dylib.lookupFunction<_c_glGenSamplers, _dart_glGenSamplers>(
-            'glGenSamplers'))(
+            'glGenSamplers', isLeaf: true))(
       count,
       samplers,
     );
@@ -4479,7 +4479,7 @@ class LibOpenGLES {
   ) {
     return (_glDeleteSamplers ??=
         _dylib.lookupFunction<_c_glDeleteSamplers, _dart_glDeleteSamplers>(
-            'glDeleteSamplers'))(
+            'glDeleteSamplers', isLeaf: true))(
       count,
       samplers,
     );
@@ -4491,7 +4491,7 @@ class LibOpenGLES {
     int sampler,
   ) {
     return (_glIsSampler ??= _dylib
-        .lookupFunction<_c_glIsSampler, _dart_glIsSampler>('glIsSampler'))(
+        .lookupFunction<_c_glIsSampler, _dart_glIsSampler>('glIsSampler', isLeaf: true))(
       sampler,
     );
   }
@@ -4504,7 +4504,7 @@ class LibOpenGLES {
   ) {
     return (_glBindSampler ??=
         _dylib.lookupFunction<_c_glBindSampler, _dart_glBindSampler>(
-            'glBindSampler'))(
+            'glBindSampler', isLeaf: true))(
       unit,
       sampler,
     );
@@ -4519,7 +4519,7 @@ class LibOpenGLES {
   ) {
     return (_glSamplerParameteri ??= _dylib.lookupFunction<
         _c_glSamplerParameteri,
-        _dart_glSamplerParameteri>('glSamplerParameteri'))(
+        _dart_glSamplerParameteri>('glSamplerParameteri', isLeaf: true))(
       sampler,
       pname,
       param,
@@ -4535,7 +4535,7 @@ class LibOpenGLES {
   ) {
     return (_glSamplerParameteriv ??= _dylib.lookupFunction<
         _c_glSamplerParameteriv,
-        _dart_glSamplerParameteriv>('glSamplerParameteriv'))(
+        _dart_glSamplerParameteriv>('glSamplerParameteriv', isLeaf: true))(
       sampler,
       pname,
       param,
@@ -4551,7 +4551,7 @@ class LibOpenGLES {
   ) {
     return (_glSamplerParameterf ??= _dylib.lookupFunction<
         _c_glSamplerParameterf,
-        _dart_glSamplerParameterf>('glSamplerParameterf'))(
+        _dart_glSamplerParameterf>('glSamplerParameterf', isLeaf: true))(
       sampler,
       pname,
       param,
@@ -4567,7 +4567,7 @@ class LibOpenGLES {
   ) {
     return (_glSamplerParameterfv ??= _dylib.lookupFunction<
         _c_glSamplerParameterfv,
-        _dart_glSamplerParameterfv>('glSamplerParameterfv'))(
+        _dart_glSamplerParameterfv>('glSamplerParameterfv', isLeaf: true))(
       sampler,
       pname,
       param,
@@ -4583,7 +4583,7 @@ class LibOpenGLES {
   ) {
     return (_glGetSamplerParameteriv ??= _dylib.lookupFunction<
         _c_glGetSamplerParameteriv,
-        _dart_glGetSamplerParameteriv>('glGetSamplerParameteriv'))(
+        _dart_glGetSamplerParameteriv>('glGetSamplerParameteriv', isLeaf: true))(
       sampler,
       pname,
       params,
@@ -4599,7 +4599,7 @@ class LibOpenGLES {
   ) {
     return (_glGetSamplerParameterfv ??= _dylib.lookupFunction<
         _c_glGetSamplerParameterfv,
-        _dart_glGetSamplerParameterfv>('glGetSamplerParameterfv'))(
+        _dart_glGetSamplerParameterfv>('glGetSamplerParameterfv', isLeaf: true))(
       sampler,
       pname,
       params,
@@ -4614,7 +4614,7 @@ class LibOpenGLES {
   ) {
     return (_glVertexAttribDivisor ??= _dylib.lookupFunction<
         _c_glVertexAttribDivisor,
-        _dart_glVertexAttribDivisor>('glVertexAttribDivisor'))(
+        _dart_glVertexAttribDivisor>('glVertexAttribDivisor', isLeaf: true))(
       index,
       divisor,
     );
@@ -4628,7 +4628,7 @@ class LibOpenGLES {
   ) {
     return (_glBindTransformFeedback ??= _dylib.lookupFunction<
         _c_glBindTransformFeedback,
-        _dart_glBindTransformFeedback>('glBindTransformFeedback'))(
+        _dart_glBindTransformFeedback>('glBindTransformFeedback', isLeaf: true))(
       target,
       id,
     );
@@ -4668,7 +4668,7 @@ class LibOpenGLES {
   ) {
     return (_glGenTransformFeedbacks ??= _dylib.lookupFunction<
         _c_glGenTransformFeedbacks,
-        _dart_glGenTransformFeedbacks>('glGenTransformFeedbacks'))(
+        _dart_glGenTransformFeedbacks>('glGenTransformFeedbacks', isLeaf: true))(
       n,
       ids,
     );
@@ -4681,7 +4681,7 @@ class LibOpenGLES {
   ) {
     return (_glIsTransformFeedback ??= _dylib.lookupFunction<
         _c_glIsTransformFeedback,
-        _dart_glIsTransformFeedback>('glIsTransformFeedback'))(
+        _dart_glIsTransformFeedback>('glIsTransformFeedback', isLeaf: true))(
       id,
     );
   }
@@ -4691,7 +4691,7 @@ class LibOpenGLES {
   void glPauseTransformFeedback() {
     return (_glPauseTransformFeedback ??= _dylib.lookupFunction<
         _c_glPauseTransformFeedback,
-        _dart_glPauseTransformFeedback>('glPauseTransformFeedback'))();
+        _dart_glPauseTransformFeedback>('glPauseTransformFeedback', isLeaf: true))();
   }
 
   _dart_glPauseTransformFeedback? _glPauseTransformFeedback;
@@ -4699,7 +4699,7 @@ class LibOpenGLES {
   void glResumeTransformFeedback() {
     return (_glResumeTransformFeedback ??= _dylib.lookupFunction<
         _c_glResumeTransformFeedback,
-        _dart_glResumeTransformFeedback>('glResumeTransformFeedback'))();
+        _dart_glResumeTransformFeedback>('glResumeTransformFeedback', isLeaf: true))();
   }
 
   _dart_glResumeTransformFeedback? _glResumeTransformFeedback;
@@ -4749,7 +4749,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramParameteri ??= _dylib.lookupFunction<
         _c_glProgramParameteri,
-        _dart_glProgramParameteri>('glProgramParameteri'))(
+        _dart_glProgramParameteri>('glProgramParameteri', isLeaf: true))(
       program,
       pname,
       value,
@@ -4799,7 +4799,7 @@ class LibOpenGLES {
   ) {
     return (_glInvalidateSubFramebuffer ??= _dylib.lookupFunction<
         _c_glInvalidateSubFramebuffer,
-        _dart_glInvalidateSubFramebuffer>('glInvalidateSubFramebuffer'))(
+        _dart_glInvalidateSubFramebuffer>('glInvalidateSubFramebuffer', isLeaf: true))(
       target,
       numAttachments,
       attachments,
@@ -4821,7 +4821,7 @@ class LibOpenGLES {
   ) {
     return (_glTexStorage2D ??=
         _dylib.lookupFunction<_c_glTexStorage2D, _dart_glTexStorage2D>(
-            'glTexStorage2D'))(
+            'glTexStorage2D', isLeaf: true))(
       target,
       levels,
       internalformat,
@@ -4842,7 +4842,7 @@ class LibOpenGLES {
   ) {
     return (_glTexStorage3D ??=
         _dylib.lookupFunction<_c_glTexStorage3D, _dart_glTexStorage3D>(
-            'glTexStorage3D'))(
+            'glTexStorage3D', isLeaf: true))(
       target,
       levels,
       internalformat,
@@ -4863,7 +4863,7 @@ class LibOpenGLES {
   ) {
     return (_glGetInternalformativ ??= _dylib.lookupFunction<
         _c_glGetInternalformativ,
-        _dart_glGetInternalformativ>('glGetInternalformativ'))(
+        _dart_glGetInternalformativ>('glGetInternalformativ', isLeaf: true))(
       target,
       internalformat,
       pname,
@@ -4881,7 +4881,7 @@ class LibOpenGLES {
   ) {
     return (_glDispatchCompute ??=
         _dylib.lookupFunction<_c_glDispatchCompute, _dart_glDispatchCompute>(
-            'glDispatchCompute'))(
+            'glDispatchCompute', isLeaf: true))(
       num_groups_x,
       num_groups_y,
       num_groups_z,
@@ -4895,7 +4895,7 @@ class LibOpenGLES {
   ) {
     return (_glDispatchComputeIndirect ??= _dylib.lookupFunction<
         _c_glDispatchComputeIndirect,
-        _dart_glDispatchComputeIndirect>('glDispatchComputeIndirect'))(
+        _dart_glDispatchComputeIndirect>('glDispatchComputeIndirect', isLeaf: true))(
       indirect,
     );
   }
@@ -4908,7 +4908,7 @@ class LibOpenGLES {
   ) {
     return (_glDrawArraysIndirect ??= _dylib.lookupFunction<
         _c_glDrawArraysIndirect,
-        _dart_glDrawArraysIndirect>('glDrawArraysIndirect'))(
+        _dart_glDrawArraysIndirect>('glDrawArraysIndirect', isLeaf: true))(
       mode,
       indirect,
     );
@@ -4923,7 +4923,7 @@ class LibOpenGLES {
   ) {
     return (_glDrawElementsIndirect ??= _dylib.lookupFunction<
         _c_glDrawElementsIndirect,
-        _dart_glDrawElementsIndirect>('glDrawElementsIndirect'))(
+        _dart_glDrawElementsIndirect>('glDrawElementsIndirect', isLeaf: true))(
       mode,
       type,
       indirect,
@@ -4939,7 +4939,7 @@ class LibOpenGLES {
   ) {
     return (_glFramebufferParameteri ??= _dylib.lookupFunction<
         _c_glFramebufferParameteri,
-        _dart_glFramebufferParameteri>('glFramebufferParameteri'))(
+        _dart_glFramebufferParameteri>('glFramebufferParameteri', isLeaf: true))(
       target,
       pname,
       param,
@@ -4955,7 +4955,7 @@ class LibOpenGLES {
   ) {
     return (_glGetFramebufferParameteriv ??= _dylib.lookupFunction<
         _c_glGetFramebufferParameteriv,
-        _dart_glGetFramebufferParameteriv>('glGetFramebufferParameteriv'))(
+        _dart_glGetFramebufferParameteriv>('glGetFramebufferParameteriv', isLeaf: true))(
       target,
       pname,
       params,
@@ -4972,7 +4972,7 @@ class LibOpenGLES {
   ) {
     return (_glGetProgramInterfaceiv ??= _dylib.lookupFunction<
         _c_glGetProgramInterfaceiv,
-        _dart_glGetProgramInterfaceiv>('glGetProgramInterfaceiv'))(
+        _dart_glGetProgramInterfaceiv>('glGetProgramInterfaceiv', isLeaf: true))(
       program,
       programInterface,
       pname,
@@ -4989,7 +4989,7 @@ class LibOpenGLES {
   ) {
     return (_glGetProgramResourceIndex ??= _dylib.lookupFunction<
         _c_glGetProgramResourceIndex,
-        _dart_glGetProgramResourceIndex>('glGetProgramResourceIndex'))(
+        _dart_glGetProgramResourceIndex>('glGetProgramResourceIndex', isLeaf: true))(
       program,
       programInterface,
       name,
@@ -5008,7 +5008,7 @@ class LibOpenGLES {
   ) {
     return (_glGetProgramResourceName ??= _dylib.lookupFunction<
         _c_glGetProgramResourceName,
-        _dart_glGetProgramResourceName>('glGetProgramResourceName'))(
+        _dart_glGetProgramResourceName>('glGetProgramResourceName', isLeaf: true))(
       program,
       programInterface,
       index,
@@ -5032,7 +5032,7 @@ class LibOpenGLES {
   ) {
     return (_glGetProgramResourceiv ??= _dylib.lookupFunction<
         _c_glGetProgramResourceiv,
-        _dart_glGetProgramResourceiv>('glGetProgramResourceiv'))(
+        _dart_glGetProgramResourceiv>('glGetProgramResourceiv', isLeaf: true))(
       program,
       programInterface,
       index,
@@ -5053,7 +5053,7 @@ class LibOpenGLES {
   ) {
     return (_glGetProgramResourceLocation ??= _dylib.lookupFunction<
         _c_glGetProgramResourceLocation,
-        _dart_glGetProgramResourceLocation>('glGetProgramResourceLocation'))(
+        _dart_glGetProgramResourceLocation>('glGetProgramResourceLocation', isLeaf: true))(
       program,
       programInterface,
       name,
@@ -5069,7 +5069,7 @@ class LibOpenGLES {
   ) {
     return (_glUseProgramStages ??=
         _dylib.lookupFunction<_c_glUseProgramStages, _dart_glUseProgramStages>(
-            'glUseProgramStages'))(
+            'glUseProgramStages', isLeaf: true))(
       pipeline,
       stages,
       program,
@@ -5084,7 +5084,7 @@ class LibOpenGLES {
   ) {
     return (_glActiveShaderProgram ??= _dylib.lookupFunction<
         _c_glActiveShaderProgram,
-        _dart_glActiveShaderProgram>('glActiveShaderProgram'))(
+        _dart_glActiveShaderProgram>('glActiveShaderProgram', isLeaf: true))(
       pipeline,
       program,
     );
@@ -5113,7 +5113,7 @@ class LibOpenGLES {
   ) {
     return (_glBindProgramPipeline ??= _dylib.lookupFunction<
         _c_glBindProgramPipeline,
-        _dart_glBindProgramPipeline>('glBindProgramPipeline'))(
+        _dart_glBindProgramPipeline>('glBindProgramPipeline', isLeaf: true))(
       pipeline,
     );
   }
@@ -5126,7 +5126,7 @@ class LibOpenGLES {
   ) {
     return (_glDeleteProgramPipelines ??= _dylib.lookupFunction<
         _c_glDeleteProgramPipelines,
-        _dart_glDeleteProgramPipelines>('glDeleteProgramPipelines'))(
+        _dart_glDeleteProgramPipelines>('glDeleteProgramPipelines', isLeaf: true))(
       n,
       pipelines,
     );
@@ -5140,7 +5140,7 @@ class LibOpenGLES {
   ) {
     return (_glGenProgramPipelines ??= _dylib.lookupFunction<
         _c_glGenProgramPipelines,
-        _dart_glGenProgramPipelines>('glGenProgramPipelines'))(
+        _dart_glGenProgramPipelines>('glGenProgramPipelines', isLeaf: true))(
       n,
       pipelines,
     );
@@ -5153,7 +5153,7 @@ class LibOpenGLES {
   ) {
     return (_glIsProgramPipeline ??= _dylib.lookupFunction<
         _c_glIsProgramPipeline,
-        _dart_glIsProgramPipeline>('glIsProgramPipeline'))(
+        _dart_glIsProgramPipeline>('glIsProgramPipeline', isLeaf: true))(
       pipeline,
     );
   }
@@ -5183,7 +5183,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform1i ??=
         _dylib.lookupFunction<_c_glProgramUniform1i, _dart_glProgramUniform1i>(
-            'glProgramUniform1i'))(
+            'glProgramUniform1i', isLeaf: true))(
       program,
       location,
       v0,
@@ -5200,7 +5200,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform2i ??=
         _dylib.lookupFunction<_c_glProgramUniform2i, _dart_glProgramUniform2i>(
-            'glProgramUniform2i'))(
+            'glProgramUniform2i', isLeaf: true))(
       program,
       location,
       v0,
@@ -5219,7 +5219,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform3i ??=
         _dylib.lookupFunction<_c_glProgramUniform3i, _dart_glProgramUniform3i>(
-            'glProgramUniform3i'))(
+            'glProgramUniform3i', isLeaf: true))(
       program,
       location,
       v0,
@@ -5240,7 +5240,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform4i ??=
         _dylib.lookupFunction<_c_glProgramUniform4i, _dart_glProgramUniform4i>(
-            'glProgramUniform4i'))(
+            'glProgramUniform4i', isLeaf: true))(
       program,
       location,
       v0,
@@ -5259,7 +5259,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform1ui ??= _dylib.lookupFunction<
         _c_glProgramUniform1ui,
-        _dart_glProgramUniform1ui>('glProgramUniform1ui'))(
+        _dart_glProgramUniform1ui>('glProgramUniform1ui', isLeaf: true))(
       program,
       location,
       v0,
@@ -5276,7 +5276,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform2ui ??= _dylib.lookupFunction<
         _c_glProgramUniform2ui,
-        _dart_glProgramUniform2ui>('glProgramUniform2ui'))(
+        _dart_glProgramUniform2ui>('glProgramUniform2ui', isLeaf: true))(
       program,
       location,
       v0,
@@ -5295,7 +5295,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform3ui ??= _dylib.lookupFunction<
         _c_glProgramUniform3ui,
-        _dart_glProgramUniform3ui>('glProgramUniform3ui'))(
+        _dart_glProgramUniform3ui>('glProgramUniform3ui', isLeaf: true))(
       program,
       location,
       v0,
@@ -5316,7 +5316,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform4ui ??= _dylib.lookupFunction<
         _c_glProgramUniform4ui,
-        _dart_glProgramUniform4ui>('glProgramUniform4ui'))(
+        _dart_glProgramUniform4ui>('glProgramUniform4ui', isLeaf: true))(
       program,
       location,
       v0,
@@ -5335,7 +5335,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform1f ??=
         _dylib.lookupFunction<_c_glProgramUniform1f, _dart_glProgramUniform1f>(
-            'glProgramUniform1f'))(
+            'glProgramUniform1f', isLeaf: true))(
       program,
       location,
       v0,
@@ -5352,7 +5352,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform2f ??=
         _dylib.lookupFunction<_c_glProgramUniform2f, _dart_glProgramUniform2f>(
-            'glProgramUniform2f'))(
+            'glProgramUniform2f', isLeaf: true))(
       program,
       location,
       v0,
@@ -5371,7 +5371,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform3f ??=
         _dylib.lookupFunction<_c_glProgramUniform3f, _dart_glProgramUniform3f>(
-            'glProgramUniform3f'))(
+            'glProgramUniform3f', isLeaf: true))(
       program,
       location,
       v0,
@@ -5392,7 +5392,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform4f ??=
         _dylib.lookupFunction<_c_glProgramUniform4f, _dart_glProgramUniform4f>(
-            'glProgramUniform4f'))(
+            'glProgramUniform4f', isLeaf: true))(
       program,
       location,
       v0,
@@ -5412,7 +5412,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform1iv ??= _dylib.lookupFunction<
         _c_glProgramUniform1iv,
-        _dart_glProgramUniform1iv>('glProgramUniform1iv'))(
+        _dart_glProgramUniform1iv>('glProgramUniform1iv', isLeaf: true))(
       program,
       location,
       count,
@@ -5430,7 +5430,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform2iv ??= _dylib.lookupFunction<
         _c_glProgramUniform2iv,
-        _dart_glProgramUniform2iv>('glProgramUniform2iv'))(
+        _dart_glProgramUniform2iv>('glProgramUniform2iv', isLeaf: true))(
       program,
       location,
       count,
@@ -5448,7 +5448,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform3iv ??= _dylib.lookupFunction<
         _c_glProgramUniform3iv,
-        _dart_glProgramUniform3iv>('glProgramUniform3iv'))(
+        _dart_glProgramUniform3iv>('glProgramUniform3iv', isLeaf: true))(
       program,
       location,
       count,
@@ -5466,7 +5466,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform4iv ??= _dylib.lookupFunction<
         _c_glProgramUniform4iv,
-        _dart_glProgramUniform4iv>('glProgramUniform4iv'))(
+        _dart_glProgramUniform4iv>('glProgramUniform4iv', isLeaf: true))(
       program,
       location,
       count,
@@ -5484,7 +5484,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform1uiv ??= _dylib.lookupFunction<
         _c_glProgramUniform1uiv,
-        _dart_glProgramUniform1uiv>('glProgramUniform1uiv'))(
+        _dart_glProgramUniform1uiv>('glProgramUniform1uiv', isLeaf: true))(
       program,
       location,
       count,
@@ -5502,7 +5502,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform2uiv ??= _dylib.lookupFunction<
         _c_glProgramUniform2uiv,
-        _dart_glProgramUniform2uiv>('glProgramUniform2uiv'))(
+        _dart_glProgramUniform2uiv>('glProgramUniform2uiv', isLeaf: true))(
       program,
       location,
       count,
@@ -5520,7 +5520,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform3uiv ??= _dylib.lookupFunction<
         _c_glProgramUniform3uiv,
-        _dart_glProgramUniform3uiv>('glProgramUniform3uiv'))(
+        _dart_glProgramUniform3uiv>('glProgramUniform3uiv', isLeaf: true))(
       program,
       location,
       count,
@@ -5538,7 +5538,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform4uiv ??= _dylib.lookupFunction<
         _c_glProgramUniform4uiv,
-        _dart_glProgramUniform4uiv>('glProgramUniform4uiv'))(
+        _dart_glProgramUniform4uiv>('glProgramUniform4uiv', isLeaf: true))(
       program,
       location,
       count,
@@ -5556,7 +5556,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform1fv ??= _dylib.lookupFunction<
         _c_glProgramUniform1fv,
-        _dart_glProgramUniform1fv>('glProgramUniform1fv'))(
+        _dart_glProgramUniform1fv>('glProgramUniform1fv', isLeaf: true))(
       program,
       location,
       count,
@@ -5574,7 +5574,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform2fv ??= _dylib.lookupFunction<
         _c_glProgramUniform2fv,
-        _dart_glProgramUniform2fv>('glProgramUniform2fv'))(
+        _dart_glProgramUniform2fv>('glProgramUniform2fv', isLeaf: true))(
       program,
       location,
       count,
@@ -5592,7 +5592,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform3fv ??= _dylib.lookupFunction<
         _c_glProgramUniform3fv,
-        _dart_glProgramUniform3fv>('glProgramUniform3fv'))(
+        _dart_glProgramUniform3fv>('glProgramUniform3fv', isLeaf: true))(
       program,
       location,
       count,
@@ -5610,7 +5610,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniform4fv ??= _dylib.lookupFunction<
         _c_glProgramUniform4fv,
-        _dart_glProgramUniform4fv>('glProgramUniform4fv'))(
+        _dart_glProgramUniform4fv>('glProgramUniform4fv', isLeaf: true))(
       program,
       location,
       count,
@@ -5629,7 +5629,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniformMatrix2fv ??= _dylib.lookupFunction<
         _c_glProgramUniformMatrix2fv,
-        _dart_glProgramUniformMatrix2fv>('glProgramUniformMatrix2fv'))(
+        _dart_glProgramUniformMatrix2fv>('glProgramUniformMatrix2fv', isLeaf: true))(
       program,
       location,
       count,
@@ -5649,7 +5649,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniformMatrix3fv ??= _dylib.lookupFunction<
         _c_glProgramUniformMatrix3fv,
-        _dart_glProgramUniformMatrix3fv>('glProgramUniformMatrix3fv'))(
+        _dart_glProgramUniformMatrix3fv>('glProgramUniformMatrix3fv', isLeaf: true))(
       program,
       location,
       count,
@@ -5669,7 +5669,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniformMatrix4fv ??= _dylib.lookupFunction<
         _c_glProgramUniformMatrix4fv,
-        _dart_glProgramUniformMatrix4fv>('glProgramUniformMatrix4fv'))(
+        _dart_glProgramUniformMatrix4fv>('glProgramUniformMatrix4fv', isLeaf: true))(
       program,
       location,
       count,
@@ -5689,7 +5689,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniformMatrix2x3fv ??= _dylib.lookupFunction<
         _c_glProgramUniformMatrix2x3fv,
-        _dart_glProgramUniformMatrix2x3fv>('glProgramUniformMatrix2x3fv'))(
+        _dart_glProgramUniformMatrix2x3fv>('glProgramUniformMatrix2x3fv', isLeaf: true))(
       program,
       location,
       count,
@@ -5709,7 +5709,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniformMatrix3x2fv ??= _dylib.lookupFunction<
         _c_glProgramUniformMatrix3x2fv,
-        _dart_glProgramUniformMatrix3x2fv>('glProgramUniformMatrix3x2fv'))(
+        _dart_glProgramUniformMatrix3x2fv>('glProgramUniformMatrix3x2fv', isLeaf: true))(
       program,
       location,
       count,
@@ -5729,7 +5729,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniformMatrix2x4fv ??= _dylib.lookupFunction<
         _c_glProgramUniformMatrix2x4fv,
-        _dart_glProgramUniformMatrix2x4fv>('glProgramUniformMatrix2x4fv'))(
+        _dart_glProgramUniformMatrix2x4fv>('glProgramUniformMatrix2x4fv', isLeaf: true))(
       program,
       location,
       count,
@@ -5749,7 +5749,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniformMatrix4x2fv ??= _dylib.lookupFunction<
         _c_glProgramUniformMatrix4x2fv,
-        _dart_glProgramUniformMatrix4x2fv>('glProgramUniformMatrix4x2fv'))(
+        _dart_glProgramUniformMatrix4x2fv>('glProgramUniformMatrix4x2fv', isLeaf: true))(
       program,
       location,
       count,
@@ -5769,7 +5769,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniformMatrix3x4fv ??= _dylib.lookupFunction<
         _c_glProgramUniformMatrix3x4fv,
-        _dart_glProgramUniformMatrix3x4fv>('glProgramUniformMatrix3x4fv'))(
+        _dart_glProgramUniformMatrix3x4fv>('glProgramUniformMatrix3x4fv', isLeaf: true))(
       program,
       location,
       count,
@@ -5789,7 +5789,7 @@ class LibOpenGLES {
   ) {
     return (_glProgramUniformMatrix4x3fv ??= _dylib.lookupFunction<
         _c_glProgramUniformMatrix4x3fv,
-        _dart_glProgramUniformMatrix4x3fv>('glProgramUniformMatrix4x3fv'))(
+        _dart_glProgramUniformMatrix4x3fv>('glProgramUniformMatrix4x3fv', isLeaf: true))(
       program,
       location,
       count,
@@ -5841,7 +5841,7 @@ class LibOpenGLES {
   ) {
     return (_glBindImageTexture ??=
         _dylib.lookupFunction<_c_glBindImageTexture, _dart_glBindImageTexture>(
-            'glBindImageTexture'))(
+            'glBindImageTexture', isLeaf: true))(
       unit,
       texture,
       level,
@@ -5861,7 +5861,7 @@ class LibOpenGLES {
   ) {
     return (_glGetBooleani_v ??=
         _dylib.lookupFunction<_c_glGetBooleani_v, _dart_glGetBooleani_v>(
-            'glGetBooleani_v'))(
+            'glGetBooleani_v', isLeaf: true))(
       target,
       index,
       data,
@@ -5875,7 +5875,7 @@ class LibOpenGLES {
   ) {
     return (_glMemoryBarrier ??=
         _dylib.lookupFunction<_c_glMemoryBarrier, _dart_glMemoryBarrier>(
-            'glMemoryBarrier'))(
+            'glMemoryBarrier', isLeaf: true))(
       barriers,
     );
   }
@@ -5887,7 +5887,7 @@ class LibOpenGLES {
   ) {
     return (_glMemoryBarrierByRegion ??= _dylib.lookupFunction<
         _c_glMemoryBarrierByRegion,
-        _dart_glMemoryBarrierByRegion>('glMemoryBarrierByRegion'))(
+        _dart_glMemoryBarrierByRegion>('glMemoryBarrierByRegion', isLeaf: true))(
       barriers,
     );
   }
@@ -5904,7 +5904,7 @@ class LibOpenGLES {
   ) {
     return (_glTexStorage2DMultisample ??= _dylib.lookupFunction<
         _c_glTexStorage2DMultisample,
-        _dart_glTexStorage2DMultisample>('glTexStorage2DMultisample'))(
+        _dart_glTexStorage2DMultisample>('glTexStorage2DMultisample', isLeaf: true))(
       target,
       samples,
       internalformat,
@@ -5923,7 +5923,7 @@ class LibOpenGLES {
   ) {
     return (_glGetMultisamplefv ??=
         _dylib.lookupFunction<_c_glGetMultisamplefv, _dart_glGetMultisamplefv>(
-            'glGetMultisamplefv'))(
+            'glGetMultisamplefv', isLeaf: true))(
       pname,
       index,
       val,
@@ -5938,7 +5938,7 @@ class LibOpenGLES {
   ) {
     return (_glSampleMaski ??=
         _dylib.lookupFunction<_c_glSampleMaski, _dart_glSampleMaski>(
-            'glSampleMaski'))(
+            'glSampleMaski', isLeaf: true))(
       maskNumber,
       mask,
     );
@@ -5954,7 +5954,7 @@ class LibOpenGLES {
   ) {
     return (_glGetTexLevelParameteriv ??= _dylib.lookupFunction<
         _c_glGetTexLevelParameteriv,
-        _dart_glGetTexLevelParameteriv>('glGetTexLevelParameteriv'))(
+        _dart_glGetTexLevelParameteriv>('glGetTexLevelParameteriv', isLeaf: true))(
       target,
       level,
       pname,
@@ -5972,7 +5972,7 @@ class LibOpenGLES {
   ) {
     return (_glGetTexLevelParameterfv ??= _dylib.lookupFunction<
         _c_glGetTexLevelParameterfv,
-        _dart_glGetTexLevelParameterfv>('glGetTexLevelParameterfv'))(
+        _dart_glGetTexLevelParameterfv>('glGetTexLevelParameterfv', isLeaf: true))(
       target,
       level,
       pname,
@@ -5990,7 +5990,7 @@ class LibOpenGLES {
   ) {
     return (_glBindVertexBuffer ??=
         _dylib.lookupFunction<_c_glBindVertexBuffer, _dart_glBindVertexBuffer>(
-            'glBindVertexBuffer'))(
+            'glBindVertexBuffer', isLeaf: true))(
       bindingindex,
       buffer,
       offset,
@@ -6009,7 +6009,7 @@ class LibOpenGLES {
   ) {
     return (_glVertexAttribFormat ??= _dylib.lookupFunction<
         _c_glVertexAttribFormat,
-        _dart_glVertexAttribFormat>('glVertexAttribFormat'))(
+        _dart_glVertexAttribFormat>('glVertexAttribFormat', isLeaf: true))(
       attribindex,
       size,
       type,
@@ -6028,7 +6028,7 @@ class LibOpenGLES {
   ) {
     return (_glVertexAttribIFormat ??= _dylib.lookupFunction<
         _c_glVertexAttribIFormat,
-        _dart_glVertexAttribIFormat>('glVertexAttribIFormat'))(
+        _dart_glVertexAttribIFormat>('glVertexAttribIFormat', isLeaf: true))(
       attribindex,
       size,
       type,
@@ -6044,7 +6044,7 @@ class LibOpenGLES {
   ) {
     return (_glVertexAttribBinding ??= _dylib.lookupFunction<
         _c_glVertexAttribBinding,
-        _dart_glVertexAttribBinding>('glVertexAttribBinding'))(
+        _dart_glVertexAttribBinding>('glVertexAttribBinding', isLeaf: true))(
       attribindex,
       bindingindex,
     );
@@ -6058,7 +6058,7 @@ class LibOpenGLES {
   ) {
     return (_glVertexBindingDivisor ??= _dylib.lookupFunction<
         _c_glVertexBindingDivisor,
-        _dart_glVertexBindingDivisor>('glVertexBindingDivisor'))(
+        _dart_glVertexBindingDivisor>('glVertexBindingDivisor', isLeaf: true))(
       bindingindex,
       divisor,
     );
@@ -6069,7 +6069,7 @@ class LibOpenGLES {
   void glBlendBarrier() {
     return (_glBlendBarrier ??=
         _dylib.lookupFunction<_c_glBlendBarrier, _dart_glBlendBarrier>(
-            'glBlendBarrier'))();
+            'glBlendBarrier', isLeaf: true))();
   }
 
   _dart_glBlendBarrier? _glBlendBarrier;
@@ -6093,7 +6093,7 @@ class LibOpenGLES {
   ) {
     return (_glCopyImageSubData ??=
         _dylib.lookupFunction<_c_glCopyImageSubData, _dart_glCopyImageSubData>(
-            'glCopyImageSubData'))(
+            'glCopyImageSubData', isLeaf: true))(
       srcName,
       srcTarget,
       srcLevel,
@@ -6124,7 +6124,7 @@ class LibOpenGLES {
   ) {
     return (_glDebugMessageControl ??= _dylib.lookupFunction<
         _c_glDebugMessageControl,
-        _dart_glDebugMessageControl>('glDebugMessageControl'))(
+        _dart_glDebugMessageControl>('glDebugMessageControl', isLeaf: true))(
       source,
       type,
       severity,
@@ -6184,7 +6184,7 @@ class LibOpenGLES {
   ) {
     return (_glGetDebugMessageLog ??= _dylib.lookupFunction<
         _c_glGetDebugMessageLog,
-        _dart_glGetDebugMessageLog>('glGetDebugMessageLog'))(
+        _dart_glGetDebugMessageLog>('glGetDebugMessageLog', isLeaf: true))(
       count,
       bufSize,
       sources,
@@ -6232,7 +6232,7 @@ class LibOpenGLES {
   ) {
     return (_glObjectLabel ??=
         _dylib.lookupFunction<_c_glObjectLabel, _dart_glObjectLabel>(
-            'glObjectLabel'))(
+            'glObjectLabel', isLeaf: true))(
       identifier,
       name,
       length,
@@ -6251,7 +6251,7 @@ class LibOpenGLES {
   ) {
     return (_glGetObjectLabel ??=
         _dylib.lookupFunction<_c_glGetObjectLabel, _dart_glGetObjectLabel>(
-            'glGetObjectLabel'))(
+            'glGetObjectLabel', isLeaf: true))(
       identifier,
       name,
       bufSize,
@@ -6269,7 +6269,7 @@ class LibOpenGLES {
   ) {
     return (_glObjectPtrLabel ??=
         _dylib.lookupFunction<_c_glObjectPtrLabel, _dart_glObjectPtrLabel>(
-            'glObjectPtrLabel'))(
+            'glObjectPtrLabel', isLeaf: true))(
       ptr,
       length,
       label,
@@ -6286,7 +6286,7 @@ class LibOpenGLES {
   ) {
     return (_glGetObjectPtrLabel ??= _dylib.lookupFunction<
         _c_glGetObjectPtrLabel,
-        _dart_glGetObjectPtrLabel>('glGetObjectPtrLabel'))(
+        _dart_glGetObjectPtrLabel>('glGetObjectPtrLabel', isLeaf: true))(
       ptr,
       bufSize,
       length,
@@ -6302,7 +6302,7 @@ class LibOpenGLES {
   ) {
     return (_glGetPointerv ??=
         _dylib.lookupFunction<_c_glGetPointerv, _dart_glGetPointerv>(
-            'glGetPointerv'))(
+            'glGetPointerv', isLeaf: true))(
       pname,
       params,
     );
@@ -6315,7 +6315,7 @@ class LibOpenGLES {
     int index,
   ) {
     return (_glEnablei ??=
-        _dylib.lookupFunction<_c_glEnablei, _dart_glEnablei>('glEnablei'))(
+        _dylib.lookupFunction<_c_glEnablei, _dart_glEnablei>('glEnablei', isLeaf: true))(
       target,
       index,
     );
@@ -6328,7 +6328,7 @@ class LibOpenGLES {
     int index,
   ) {
     return (_glDisablei ??=
-        _dylib.lookupFunction<_c_glDisablei, _dart_glDisablei>('glDisablei'))(
+        _dylib.lookupFunction<_c_glDisablei, _dart_glDisablei>('glDisablei', isLeaf: true))(
       target,
       index,
     );
@@ -6342,7 +6342,7 @@ class LibOpenGLES {
   ) {
     return (_glBlendEquationi ??=
         _dylib.lookupFunction<_c_glBlendEquationi, _dart_glBlendEquationi>(
-            'glBlendEquationi'))(
+            'glBlendEquationi', isLeaf: true))(
       buf,
       mode,
     );
@@ -6357,7 +6357,7 @@ class LibOpenGLES {
   ) {
     return (_glBlendEquationSeparatei ??= _dylib.lookupFunction<
         _c_glBlendEquationSeparatei,
-        _dart_glBlendEquationSeparatei>('glBlendEquationSeparatei'))(
+        _dart_glBlendEquationSeparatei>('glBlendEquationSeparatei', isLeaf: true))(
       buf,
       modeRGB,
       modeAlpha,
@@ -6372,7 +6372,7 @@ class LibOpenGLES {
     int dst,
   ) {
     return (_glBlendFunci ??= _dylib
-        .lookupFunction<_c_glBlendFunci, _dart_glBlendFunci>('glBlendFunci'))(
+        .lookupFunction<_c_glBlendFunci, _dart_glBlendFunci>('glBlendFunci', isLeaf: true))(
       buf,
       src,
       dst,
@@ -6390,7 +6390,7 @@ class LibOpenGLES {
   ) {
     return (_glBlendFuncSeparatei ??= _dylib.lookupFunction<
         _c_glBlendFuncSeparatei,
-        _dart_glBlendFuncSeparatei>('glBlendFuncSeparatei'))(
+        _dart_glBlendFuncSeparatei>('glBlendFuncSeparatei', isLeaf: true))(
       buf,
       srcRGB,
       dstRGB,
@@ -6409,7 +6409,7 @@ class LibOpenGLES {
     int a,
   ) {
     return (_glColorMaski ??= _dylib
-        .lookupFunction<_c_glColorMaski, _dart_glColorMaski>('glColorMaski'))(
+        .lookupFunction<_c_glColorMaski, _dart_glColorMaski>('glColorMaski', isLeaf: true))(
       index,
       r,
       g,
@@ -6425,7 +6425,7 @@ class LibOpenGLES {
     int index,
   ) {
     return (_glIsEnabledi ??= _dylib
-        .lookupFunction<_c_glIsEnabledi, _dart_glIsEnabledi>('glIsEnabledi'))(
+        .lookupFunction<_c_glIsEnabledi, _dart_glIsEnabledi>('glIsEnabledi', isLeaf: true))(
       target,
       index,
     );
@@ -6442,7 +6442,7 @@ class LibOpenGLES {
   ) {
     return (_glDrawElementsBaseVertex ??= _dylib.lookupFunction<
         _c_glDrawElementsBaseVertex,
-        _dart_glDrawElementsBaseVertex>('glDrawElementsBaseVertex'))(
+        _dart_glDrawElementsBaseVertex>('glDrawElementsBaseVertex', isLeaf: true))(
       mode,
       count,
       type,
@@ -6464,7 +6464,7 @@ class LibOpenGLES {
   ) {
     return (_glDrawRangeElementsBaseVertex ??= _dylib.lookupFunction<
         _c_glDrawRangeElementsBaseVertex,
-        _dart_glDrawRangeElementsBaseVertex>('glDrawRangeElementsBaseVertex'))(
+        _dart_glDrawRangeElementsBaseVertex>('glDrawRangeElementsBaseVertex', isLeaf: true))(
       mode,
       start,
       end,
@@ -6488,7 +6488,7 @@ class LibOpenGLES {
     return (_glDrawElementsInstancedBaseVertex ??= _dylib.lookupFunction<
             _c_glDrawElementsInstancedBaseVertex,
             _dart_glDrawElementsInstancedBaseVertex>(
-        'glDrawElementsInstancedBaseVertex'))(
+        'glDrawElementsInstancedBaseVertex', isLeaf: true))(
       mode,
       count,
       type,
@@ -6508,7 +6508,7 @@ class LibOpenGLES {
   ) {
     return (_glFramebufferTexture ??= _dylib.lookupFunction<
         _c_glFramebufferTexture,
-        _dart_glFramebufferTexture>('glFramebufferTexture'))(
+        _dart_glFramebufferTexture>('glFramebufferTexture', isLeaf: true))(
       target,
       attachment,
       texture,
@@ -6530,7 +6530,7 @@ class LibOpenGLES {
   ) {
     return (_glPrimitiveBoundingBox ??= _dylib.lookupFunction<
         _c_glPrimitiveBoundingBox,
-        _dart_glPrimitiveBoundingBox>('glPrimitiveBoundingBox'))(
+        _dart_glPrimitiveBoundingBox>('glPrimitiveBoundingBox', isLeaf: true))(
       minX,
       minY,
       minZ,
@@ -6547,7 +6547,7 @@ class LibOpenGLES {
   int glGetGraphicsResetStatus() {
     return (_glGetGraphicsResetStatus ??= _dylib.lookupFunction<
         _c_glGetGraphicsResetStatus,
-        _dart_glGetGraphicsResetStatus>('glGetGraphicsResetStatus'))();
+        _dart_glGetGraphicsResetStatus>('glGetGraphicsResetStatus', isLeaf: true))();
   }
 
   _dart_glGetGraphicsResetStatus? _glGetGraphicsResetStatus;
@@ -6586,7 +6586,7 @@ class LibOpenGLES {
   ) {
     return (_glGetnUniformfv ??=
         _dylib.lookupFunction<_c_glGetnUniformfv, _dart_glGetnUniformfv>(
-            'glGetnUniformfv'))(
+            'glGetnUniformfv', isLeaf: true))(
       program,
       location,
       bufSize,
@@ -6604,7 +6604,7 @@ class LibOpenGLES {
   ) {
     return (_glGetnUniformiv ??=
         _dylib.lookupFunction<_c_glGetnUniformiv, _dart_glGetnUniformiv>(
-            'glGetnUniformiv'))(
+            'glGetnUniformiv', isLeaf: true))(
       program,
       location,
       bufSize,
@@ -6622,7 +6622,7 @@ class LibOpenGLES {
   ) {
     return (_glGetnUniformuiv ??=
         _dylib.lookupFunction<_c_glGetnUniformuiv, _dart_glGetnUniformuiv>(
-            'glGetnUniformuiv'))(
+            'glGetnUniformuiv', isLeaf: true))(
       program,
       location,
       bufSize,
@@ -6637,7 +6637,7 @@ class LibOpenGLES {
   ) {
     return (_glMinSampleShading ??=
         _dylib.lookupFunction<_c_glMinSampleShading, _dart_glMinSampleShading>(
-            'glMinSampleShading'))(
+            'glMinSampleShading', isLeaf: true))(
       value,
     );
   }
@@ -6650,7 +6650,7 @@ class LibOpenGLES {
   ) {
     return (_glPatchParameteri ??=
         _dylib.lookupFunction<_c_glPatchParameteri, _dart_glPatchParameteri>(
-            'glPatchParameteri'))(
+            'glPatchParameteri', isLeaf: true))(
       pname,
       value,
     );
@@ -6665,7 +6665,7 @@ class LibOpenGLES {
   ) {
     return (_glTexParameterIiv ??=
         _dylib.lookupFunction<_c_glTexParameterIiv, _dart_glTexParameterIiv>(
-            'glTexParameterIiv'))(
+            'glTexParameterIiv', isLeaf: true))(
       target,
       pname,
       params,
@@ -6681,7 +6681,7 @@ class LibOpenGLES {
   ) {
     return (_glTexParameterIuiv ??=
         _dylib.lookupFunction<_c_glTexParameterIuiv, _dart_glTexParameterIuiv>(
-            'glTexParameterIuiv'))(
+            'glTexParameterIuiv', isLeaf: true))(
       target,
       pname,
       params,
@@ -6697,7 +6697,7 @@ class LibOpenGLES {
   ) {
     return (_glGetTexParameterIiv ??= _dylib.lookupFunction<
         _c_glGetTexParameterIiv,
-        _dart_glGetTexParameterIiv>('glGetTexParameterIiv'))(
+        _dart_glGetTexParameterIiv>('glGetTexParameterIiv', isLeaf: true))(
       target,
       pname,
       params,
@@ -6713,7 +6713,7 @@ class LibOpenGLES {
   ) {
     return (_glGetTexParameterIuiv ??= _dylib.lookupFunction<
         _c_glGetTexParameterIuiv,
-        _dart_glGetTexParameterIuiv>('glGetTexParameterIuiv'))(
+        _dart_glGetTexParameterIuiv>('glGetTexParameterIuiv', isLeaf: true))(
       target,
       pname,
       params,
@@ -6729,7 +6729,7 @@ class LibOpenGLES {
   ) {
     return (_glSamplerParameterIiv ??= _dylib.lookupFunction<
         _c_glSamplerParameterIiv,
-        _dart_glSamplerParameterIiv>('glSamplerParameterIiv'))(
+        _dart_glSamplerParameterIiv>('glSamplerParameterIiv', isLeaf: true))(
       sampler,
       pname,
       param,
@@ -6745,7 +6745,7 @@ class LibOpenGLES {
   ) {
     return (_glSamplerParameterIuiv ??= _dylib.lookupFunction<
         _c_glSamplerParameterIuiv,
-        _dart_glSamplerParameterIuiv>('glSamplerParameterIuiv'))(
+        _dart_glSamplerParameterIuiv>('glSamplerParameterIuiv', isLeaf: true))(
       sampler,
       pname,
       param,
@@ -6761,7 +6761,7 @@ class LibOpenGLES {
   ) {
     return (_glGetSamplerParameterIiv ??= _dylib.lookupFunction<
         _c_glGetSamplerParameterIiv,
-        _dart_glGetSamplerParameterIiv>('glGetSamplerParameterIiv'))(
+        _dart_glGetSamplerParameterIiv>('glGetSamplerParameterIiv', isLeaf: true))(
       sampler,
       pname,
       params,
@@ -6777,7 +6777,7 @@ class LibOpenGLES {
   ) {
     return (_glGetSamplerParameterIuiv ??= _dylib.lookupFunction<
         _c_glGetSamplerParameterIuiv,
-        _dart_glGetSamplerParameterIuiv>('glGetSamplerParameterIuiv'))(
+        _dart_glGetSamplerParameterIuiv>('glGetSamplerParameterIuiv', isLeaf: true))(
       sampler,
       pname,
       params,
@@ -6792,7 +6792,7 @@ class LibOpenGLES {
     int buffer,
   ) {
     return (_glTexBuffer ??= _dylib
-        .lookupFunction<_c_glTexBuffer, _dart_glTexBuffer>('glTexBuffer'))(
+        .lookupFunction<_c_glTexBuffer, _dart_glTexBuffer>('glTexBuffer', isLeaf: true))(
       target,
       internalformat,
       buffer,
@@ -6810,7 +6810,7 @@ class LibOpenGLES {
   ) {
     return (_glTexBufferRange ??=
         _dylib.lookupFunction<_c_glTexBufferRange, _dart_glTexBufferRange>(
-            'glTexBufferRange'))(
+            'glTexBufferRange', isLeaf: true))(
       target,
       internalformat,
       buffer,
@@ -6832,7 +6832,7 @@ class LibOpenGLES {
   ) {
     return (_glTexStorage3DMultisample ??= _dylib.lookupFunction<
         _c_glTexStorage3DMultisample,
-        _dart_glTexStorage3DMultisample>('glTexStorage3DMultisample'))(
+        _dart_glTexStorage3DMultisample>('glTexStorage3DMultisample', isLeaf: true))(
       target,
       samples,
       internalformat,
