@@ -54,7 +54,9 @@ class FlutterAngleTexture {
 
   RenderingContext getContext() {
     assert(_flutterAngle._baseAppContext != nullptr, "OpenGL isn't initialized! Please call FlutterAngle.initOpenGL");
-    return RenderingContext.create(_flutterAngle._rawOpenGl, options.width, options.height);
+    // Read at call time, so that null binds the FBO of the texture that is
+    // active now. The surface paths never set one, so 0 is used there.
+    return RenderingContext.create(_flutterAngle._rawOpenGl, options.width, options.height, false, () => _flutterAngle._activeFramebuffer ?? 0);
   }
 
   /// Whenever you finished your rendering you have to call this function to signal
