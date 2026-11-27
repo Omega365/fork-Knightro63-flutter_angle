@@ -71,8 +71,13 @@ import Flutter
           result(FlutterError(code: "INVALID_ARGS", message: "Invalid texture ID", details: nil))
           return
         }
-        self.renders[textureId]!.disposeTexture()
+        guard let render = self.renders[textureId] else {
+          result(FlutterError(code: "INVALID_TEXTURE_ID", message: "Unknown texture ID", details: nil))
+          return
+        }
+        render.disposeTexture()
         self.renders.removeValue(forKey: textureId);
+        result(nil)
       case "getIOSurfaceHandle":
         #if !targetEnvironment(simulator)
         guard let textureId = call.arguments as? Int64 else {
