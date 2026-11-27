@@ -551,7 +551,11 @@ class FlutterAngle {
         _channel.invokeMethod('textureFrameAvailable', {"textureId": texture.textureId});
       } 
       else {
-        await _channel.invokeMethod('textureFrameAvailable', {"textureId": texture.textureId});
+        // Do not wait for the reply: it carries no data, and waiting holds
+        // up the caller each frame. Channel messages still arrive in order.
+        unawaited(_channel.invokeMethod('textureFrameAvailable', {"textureId": texture.textureId}).catchError((Object error) {
+          angleConsole.error('textureFrameAvailable failed: $error');
+        }));
       }
     }
   }
