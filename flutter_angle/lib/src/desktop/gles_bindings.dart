@@ -42,15 +42,26 @@ class ZeroCopyBuffer {
 }
 
 class _AngleFallbackPool {
+  // A block above this size is given back on the next smaller request, so one
+  // large upload does not stay allocated for the life of the process.
+  static const int _maxRetainedBytes = 16 * 1024 * 1024;
   static ffi.Pointer<ffi.Uint8> _poolBuffer = ffi.nullptr;
   static int _poolCapacity = 0;
 
   static ffi.Pointer<ffi.Void> getStableSlice(TypedData source) {
     final int required = source.lengthInBytes;
-    if (_poolCapacity < required) {
-      if (_poolBuffer != ffi.nullptr) calloc.free(_poolBuffer);
-      _poolBuffer = calloc<ffi.Uint8>(required);
-      _poolCapacity = required;
+    // Only resize here, before the next copy: a caller may still read the
+    // previous pointer after its GL call returns.
+    if (_poolCapacity < required ||
+        (_poolCapacity > _maxRetainedBytes && required <= _maxRetainedBytes)) {
+      if (_poolBuffer != ffi.nullptr) malloc.free(_poolBuffer);
+      _poolBuffer = ffi.nullptr;
+      _poolCapacity = 0;
+      // No zero fill needed: setAll below overwrites all `required` bytes.
+      if (required > 0) {
+        _poolBuffer = malloc<ffi.Uint8>(required);
+        _poolCapacity = required;
+      }
     }
     final Uint8List slice = source.buffer.asUint8List(source.offsetInBytes, required);
     _poolBuffer.asTypedList(required).setAll(0, slice);
