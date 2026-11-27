@@ -47,8 +47,8 @@ class RenderingContext {
     var sourceString = uniformBlockName.toNativeUtf8();
     var arrayPointer = Pointer<Int8>.fromAddress(sourceString.address);
     int i = gl.glGetUniformBlockIndex(program.id, arrayPointer);
-    calloc.free(arrayPointer);
-    calloc.free(sourceString);
+    // arrayPointer is a view of sourceString, not a second allocation.
+    malloc.free(sourceString);
     return i;
   }
 
