@@ -733,6 +733,18 @@ class LibOpenGLES {
     _glTypedDeleteFramebuffers(n, framebuffers.address);
   }
 
+  void glDeleteFramebuffersPointer(
+    int n,
+    ffi.Pointer<ffi.Uint32> framebuffers,
+  ) {
+    return (_glDeleteFramebuffers ??= _dylib.lookupFunction<
+        _c_glDeleteFramebuffers,
+        _dart_glDeleteFramebuffers>('glDeleteFramebuffers'))(
+      n,
+      framebuffers,
+    );
+  }
+
   _dart_glDeleteFramebuffers? _glDeleteFramebuffers;
 
   void glDeleteProgram(

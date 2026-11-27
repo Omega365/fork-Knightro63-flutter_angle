@@ -588,7 +588,7 @@ class FlutterAngle {
       else{
         _rawOpenGl.glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, 0);
       }
-      _rawOpenGl.glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, 0);
+      _rawOpenGl.glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, 0);
       _rawOpenGl.glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
       _rawOpenGl.glClearColor(0.0, 0.0, 0.0, 0.0);
@@ -596,7 +596,7 @@ class FlutterAngle {
 
       Pointer<Uint32> fbo = calloc();
       fbo.value = texture.fboId;
-      _rawOpenGl.glDeleteBuffersPointer(1, fbo);
+      _rawOpenGl.glDeleteFramebuffersPointer(1, fbo);
       calloc.free(fbo);
       _activeFramebuffer = null;
 
