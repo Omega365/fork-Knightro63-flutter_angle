@@ -374,7 +374,8 @@ class FlutterAngle {
     result = await _channel.invokeMethod(_useAngle?'createTextureAngle':'createTexture', {
       "width": width,
       "height": height,
-      "useSurfaceProducer": options.useSurfaceProducer
+      "useSurfaceProducer": options.useSurfaceProducer,
+      "antialias": options.antialias
     });
 
     if (Platform.isAndroid) {

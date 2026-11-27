@@ -327,6 +327,8 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
       int width = (int) args.get("width");
       int height = (int) args.get("height");
       boolean useSurfaceProducer = (boolean) args.get("useSurfaceProducer");
+      // Older Dart code does not send antialias.
+      boolean antialias = Boolean.TRUE.equals(args.get("antialias"));
 
       if (width <= 0 || height <= 0) {
         result.error("Invalid dimensions", "Width and height must be positive", null);
@@ -339,19 +341,19 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
           // Use the new API
           TextureRegistry.SurfaceProducer producer = textureRegistry.createSurfaceProducer();
           producer.setSize(width, height);
-          texture = new FlutterGLTexture(producer);
+          texture = new FlutterGLTexture(producer, antialias);
           Log.i(TAG, "Created ANGLE texture using SurfaceProducer API");
         } catch (Exception e) {
           // Fall back to old API if SurfaceProducer fails
           Log.w(TAG, "SurfaceProducer failed, falling back to SurfaceTextureEntry", e);
           TextureRegistry.SurfaceTextureEntry entry = textureRegistry.createSurfaceTexture();
-          texture = new FlutterGLTexture(entry, width, height);
+          texture = new FlutterGLTexture(entry, width, height, antialias);
           Log.i(TAG, "Created ANGLE texture using SurfaceTextureEntry API (fallback)");
         }
       } else {
         // Explicitly use old API
         TextureRegistry.SurfaceTextureEntry entry = textureRegistry.createSurfaceTexture();
-        texture = new FlutterGLTexture(entry, width, height);
+        texture = new FlutterGLTexture(entry, width, height, antialias);
         Log.i(TAG, "Created ANGLE texture using SurfaceTextureEntry API (legacy)");
       }
       
@@ -399,8 +401,8 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
   private static native void deinit();
   private static native String getError();
   private static native long getCurrentContext();
-  private static native long createWindowSurfaceFromTexture(SurfaceTexture texture);
-  private static native long createWindowSurfaceFromSurface(Surface surface);
+  private static native long createWindowSurfaceFromTexture(SurfaceTexture texture, boolean antialias);
+  private static native long createWindowSurfaceFromSurface(Surface surface, boolean antialias);
 
   private static class FlutterGLTexture {
     //final TextureRegistry textureRegistry;
@@ -454,7 +456,8 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
     public FlutterGLTexture(
       TextureRegistry.SurfaceTextureEntry entry, 
       int width, 
-      int height
+      int height,
+      boolean antialias
     ) {
       this.surfaceTextureEntry = entry;
       this.surfaceProducer = null;
@@ -463,14 +466,15 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
       this.width = width;
       this.height = height;
       surfaceTextureEntry.surfaceTexture().setDefaultBufferSize(width, height);
-      this.surfaceHandle = createWindowSurfaceFromTexture(surfaceTextureEntry.surfaceTexture());
+      this.surfaceHandle = createWindowSurfaceFromTexture(surfaceTextureEntry.surfaceTexture(), antialias);
       if (this.surfaceHandle == 0) {
         throw new RuntimeException("Failed to create EGL surface: " + getError());
       }
     }
       
     public FlutterGLTexture(
-      TextureRegistry.SurfaceProducer producer
+      TextureRegistry.SurfaceProducer producer,
+      boolean antialias
     ) {
       this.surfaceProducer = producer;
       this.surfaceTextureEntry = null;
@@ -478,7 +482,7 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
       this.usingSurfaceProducer = true;
       this.width = surfaceProducer.getWidth();
       this.height = surfaceProducer.getHeight();
-      this.surfaceHandle = createWindowSurfaceFromSurface(surfaceProducer.getSurface());
+      this.surfaceHandle = createWindowSurfaceFromSurface(surfaceProducer.getSurface(), antialias);
       if (this.surfaceHandle == 0) {
         throw new RuntimeException("Failed to create EGL surface: " + getError());
       }
