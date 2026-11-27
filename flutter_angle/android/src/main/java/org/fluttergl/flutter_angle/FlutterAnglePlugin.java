@@ -99,6 +99,12 @@ class AngleCheck {
   }
 
   public static boolean isAllowed(Context context) {
+    // No ANGLE call can run without the native libraries. They ship for
+    // arm64-v8a only, so they are missing on 32-bit and x86_64 devices.
+    if (!FlutterAnglePlugin.nativeLibrariesLoaded) {
+      Log.i("FlutterAnglePlugin", "Angle disallowed: Native ANGLE libraries failed to load.");
+      return false;
+    }
     if (isEmulator()) {
       Log.i("FlutterAnglePlugin", "Angle disallowed: Using Android Virtual Device / Emulator.");
       return false;
@@ -157,12 +163,16 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
   private Map<Long, FlutterGLTexture> flutterTextureMap;
   private static final String TAG = "FlutterAnglePlugin";
 
+  // True only when all three libraries below loaded.
+  static boolean nativeLibrariesLoaded;
+
   // Load ANGLE native libraries (used by ANGLE methods)
   static {
     try {
       System.loadLibrary("EGL_angle");
       System.loadLibrary("GLESv2_angle");
       System.loadLibrary("angle_android_graphic_jni");
+      nativeLibrariesLoaded = true;
       Log.i(TAG, "Native ANGLE libraries loaded successfully");
     } catch (UnsatisfiedLinkError e) {
       Log.e(TAG, "Failed to load native ANGLE libraries", e);
@@ -384,7 +394,7 @@ public class FlutterAnglePlugin implements FlutterPlugin, MethodCallHandler {
 
     try {
       // Deinitialize native ANGLE resources
-      deinit();
+      if (nativeLibrariesLoaded) deinit();
     }
     catch (UnsatisfiedLinkError e) {
       Log.e(TAG, "Error deinitializing native ANGLE resources", e);
