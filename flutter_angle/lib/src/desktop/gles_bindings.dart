@@ -689,6 +689,9 @@ class LibOpenGLES {
     int n,
     Uint32List buffers,
   ) {
+    if (useNativeFFI) {
+      return glDeleteBuffersPointer(n, buffers.safeNativePointer.cast());
+    }
     _glTypedDeleteBuffers(n, buffers.address);
   }
 
@@ -757,6 +760,9 @@ class LibOpenGLES {
     int n,
     Uint32List renderbuffers,
   ) {
+    if (useNativeFFI) {
+      return glDeleteRenderbuffersPointer(n, renderbuffers.safeNativePointer.cast());
+    }
     _glTypedDeleteRenderbuffers(n, renderbuffers.address);
   }
 
