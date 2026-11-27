@@ -606,13 +606,25 @@ class FlutterAngle {
       t = null;
     });
     textures?.clear();
+    // The worker deletes GL buffers, so it must run before the context goes.
+    _worker?.dispose();
+    _worker = null;
     if(_baseAppContext != nullptr){
+      // EGL only marks a current context and its surface for deletion, so
+      // release ours first or both stay alive until the next init(). Linux
+      // is left as before: its plugin deletes its texture later on this
+      // thread with whatever context is current.
+      if(!Platform.isLinux && _libEGL!.eglGetCurrentContext() == _baseAppContext){
+        try {
+          _libEGL!.eglMakeCurrent(_display, nullptr, nullptr, nullptr);
+        } catch (e) {
+          angleConsole.error("Failed to release EGL context: $e");
+        }
+      }
       _libEGL!.eglDestroyContext(_display, _baseAppContext);
       _baseAppContext = nullptr;
     }
 
-    _worker?.dispose();
-    _worker = null;
     //_libOpenGLES?.close();
     _libOpenGLES = null;
     _libEGL!.dispose();
