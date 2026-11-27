@@ -1663,7 +1663,11 @@ class LibOpenGLES {
     TypedData? pixels,
   ) {
     if(useNativeFFI){
-      return (_glReadPixels ??= _dylib
+      // Only a leaf @Native call can take the address of a Dart buffer, so
+      // GL writes into the native copy from safeNativePointer. Read it once:
+      // a second read would refill the copy from the caller's old bytes.
+      final ffi.Pointer<ffi.Void> nativePixels = pixels!=null?pixels.safeNativePointer:ffi.nullptr;
+      (_glReadPixels ??= _dylib
           .lookupFunction<_c_glReadPixels, _dart_glReadPixels>('glReadPixels'))(
         x,
         y,
@@ -1671,8 +1675,17 @@ class LibOpenGLES {
         height,
         format,
         type,
-        pixels!=null?pixels.safeNativePointer:ffi.nullptr,
+        nativePixels,
       );
+      if (pixels != null) {
+        // The copy started as the caller's bytes, so bytes GL did not write
+        // come back unchanged. If the pointer is the caller's own memory,
+        // this copies the memory onto itself and changes nothing.
+        pixels.buffer
+            .asUint8List(pixels.offsetInBytes, pixels.lengthInBytes)
+            .setAll(0, nativePixels.cast<ffi.Uint8>().asTypedList(pixels.lengthInBytes));
+      }
+      return;
     }
     switch (pixels) {
       case null:
