@@ -4,6 +4,7 @@ import 'package:flutter_angle/flutter_angle.dart';
 import 'dart:async';
 import 'dart:ffi';
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:dylib/dylib.dart';
 import 'package:ffi/ffi.dart';
 import 'package:flutter/services.dart';
@@ -18,6 +19,15 @@ class FlutterAngleTexture {
   late int depth;
   late AngleOptions options;
   late final FlutterAngle _flutterAngle;
+
+  // iOS and macOS, after the first resize: the IOSurface the texture now shows
+  // is a pbuffer bound to a GL texture, drawn into through an FBO. See
+  // FlutterAngle._attachResizedIOSurface.
+  Pointer<Void>? _boundSurface;
+  int _boundColorTexture = 0;
+  int _resolveFbo = 0;
+  int _msaaColor = 0;
+  int _depthStencil = 0;
 
   LibOpenGLES get rawOpenGl {
     return _flutterAngle._rawOpenGl;
@@ -218,7 +228,7 @@ class FlutterAngle {
   }
 
   /// For iOS only: Creates an EGL surface from an IOSurface pointer
-  Pointer<Void>? _createEGLSurfaceFromIOSurface(Pointer<Void> ioSurfacePtr, int width, int height) {
+  Pointer<Void>? _createEGLSurfaceFromIOSurface(Pointer<Void> ioSurfacePtr, int width, int height, {bool makeCurrent = true}) {
     if (!_isApple) return null;
 
     final textureTarget = _libEGL!.getTextureTarget(_display, _eglConfig);
@@ -251,7 +261,7 @@ class FlutterAngle {
         surfaceAttribs
       );
 
-      if (macIosSurface != nullptr) {
+      if (macIosSurface != nullptr && makeCurrent) {
         // Immediately make the surface current to initialize it properly
         try {
           _libEGL!.eglMakeCurrent(_display, macIosSurface, macIosSurface, _baseAppContext);
@@ -508,18 +518,25 @@ class FlutterAngle {
       "textureId": texture.textureId,
     });
 
-    if(_useSurface){
+    if(_useSurface && _isApple){
+      final surfacePointer = result['surfacePointer'] as int;
+      if(!_attachResizedIOSurface(texture, Pointer<Void>.fromAddress(surfacePointer), width, height)){
+        // The texture keeps drawing into its previous target.
+        return;
+      }
+    }
+    else if(_useSurface){
       final surfacePointer = result['surfacePointer'] as int;
       final surfacePtr = Pointer<Void>.fromAddress(surfacePointer);
       final oldSurface = texture.surfaceId;
-      final newSurface = Platform.isWindows?_createEGLSurfaceFromD3DSurface(surfacePtr, width, height) :_createEGLSurfaceFromIOSurface(surfacePtr, width, height);
+      final newSurface = _createEGLSurfaceFromD3DSurface(surfacePtr, width, height);
       // If no new surface was made, keep the old one: it is still a valid
       // surface, and deleteTexture can still destroy it later.
       if(newSurface != null && newSurface != nullptr){
         texture.surfaceId = newSurface;
         _libEGL!.eglMakeCurrent(_display, newSurface, newSurface, _baseAppContext);
-        // ANGLE keeps the old IOSurface or D3D texture alive until its surface
-        // is destroyed. Destroy it only after the new surface is current.
+        // ANGLE keeps the old D3D texture alive until its surface is
+        // destroyed. Destroy it only after the new surface is current.
         if(oldSurface != null && oldSurface != nullptr && oldSurface != newSurface){
           _libEGL!.eglDestroySurface(_display, oldSurface);
         }
@@ -534,6 +551,142 @@ class FlutterAngle {
 
     texture.options = options;
   }
+  /// Points [texture] at the new IOSurface after a resize, on iOS and macOS.
+  ///
+  /// The pbuffer made from the new IOSurface is not made the draw surface.
+  /// ANGLE's Metal backend draws into the IOSurface of the first such pbuffer
+  /// made current on a context, but a later one made current on the same
+  /// context renders to a surface whose pixels never reach its IOSurface, so
+  /// the Flutter texture showed only black after any resize. Instead the
+  /// pbuffer is bound to a GL texture (the use EGL_ANGLE_iosurface_client_buffer
+  /// is meant for), and the texture's FBO draws into it. The surface the
+  /// texture was created with stays current.
+  ///
+  /// When the EGL config is multisampled, the FBO renders into multisampled
+  /// renderbuffers with the same sample count, and [updateTexture] resolves
+  /// them into the IOSurface, so a resize does not lose antialiasing.
+  ///
+  /// The pbuffer, texture and renderbuffers of the previous resize are
+  /// released. Returns false, and leaves [texture] as it was, when the new
+  /// target cannot be made.
+  bool _attachResizedIOSurface(FlutterAngleTexture texture, Pointer<Void> ioSurfacePtr, int width, int height){
+    final surface = _createEGLSurfaceFromIOSurface(ioSurfacePtr, width, height, makeCurrent: false);
+    if(surface == null || surface == nullptr){
+      angleConsole.error("Resize: failed to create an EGL surface from the new IOSurface");
+      return false;
+    }
+
+    final current = texture.surfaceId;
+    if(current != null && current != nullptr){
+      _libEGL!.eglMakeCurrent(_display, current, current, _baseAppContext);
+    }
+
+    final target = _libEGL!.getTextureTarget(_display, _eglConfig) == EGL_TEXTURE_RECTANGLE_ANGLE
+      ? GL_TEXTURE_RECTANGLE
+      : GL_TEXTURE_2D;
+    final id = calloc<Uint32>();
+    try{
+      _rawOpenGl.glGenTextures(1, id);
+      final colorTexture = id.value;
+      _rawOpenGl.glBindTexture(target, colorTexture);
+      _rawOpenGl.glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+      _rawOpenGl.glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+      if(_libEGL!.eglBindTexImage(_display, surface, EGL_BACK_BUFFER) == 0){
+        _rawOpenGl.glBindTexture(target, 0);
+        _rawOpenGl.glDeleteTextures(1, Uint32List.fromList([colorTexture]));
+        _libEGL!.eglDestroySurface(_display, surface);
+        angleConsole.error("Resize: eglBindTexImage failed for the new IOSurface");
+        return false;
+      }
+      _rawOpenGl.glBindTexture(target, 0);
+
+      if(texture._resolveFbo == 0){
+        _rawOpenGl.glGenFramebuffers(1, id);
+        texture._resolveFbo = id.value;
+      }
+      _rawOpenGl.glBindFramebuffer(GL_FRAMEBUFFER, texture._resolveFbo);
+      _rawOpenGl.glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, target, colorTexture, 0);
+
+      final samples = _libEGL!.eglGetConfigAttrib(_display, _eglConfig, EglConfigAttribute.samples);
+      if(samples > 0){
+        // Render into multisampled renderbuffers; updateTexture resolves them.
+        if(texture.fboId == 0 || texture.fboId == texture._resolveFbo){
+          _rawOpenGl.glGenFramebuffers(1, id);
+          texture.fboId = id.value;
+        }
+        if(texture._msaaColor == 0){
+          _rawOpenGl.glGenRenderbuffers(1, id);
+          texture._msaaColor = id.value;
+        }
+        _rawOpenGl.glBindRenderbuffer(GL_RENDERBUFFER, texture._msaaColor);
+        _rawOpenGl.glRenderbufferStorageMultisample(GL_RENDERBUFFER, samples, GL_RGBA8, width, height);
+      }
+      else{
+        texture.fboId = texture._resolveFbo;
+      }
+      if(texture._depthStencil == 0){
+        _rawOpenGl.glGenRenderbuffers(1, id);
+        texture._depthStencil = id.value;
+      }
+      _rawOpenGl.glBindRenderbuffer(GL_RENDERBUFFER, texture._depthStencil);
+      if(samples > 0){
+        _rawOpenGl.glRenderbufferStorageMultisample(GL_RENDERBUFFER, samples, GL_DEPTH24_STENCIL8, width, height);
+      }
+      else{
+        _rawOpenGl.glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, width, height);
+      }
+      _rawOpenGl.glBindRenderbuffer(GL_RENDERBUFFER, 0);
+
+      _rawOpenGl.glBindFramebuffer(GL_FRAMEBUFFER, texture.fboId);
+      if(samples > 0){
+        _rawOpenGl.glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, texture._msaaColor);
+      }
+      _rawOpenGl.glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, texture._depthStencil);
+      final status = _rawOpenGl.glCheckFramebufferStatus(GL_FRAMEBUFFER);
+      if(status != GL_FRAMEBUFFER_COMPLETE){
+        angleConsole.error("Resize: framebuffer incomplete: 0x${status.toRadixString(16)}");
+      }
+
+      // Release the previous resize's target only now that the new one is in place.
+      final previousSurface = texture._boundSurface;
+      if(previousSurface != null && previousSurface != nullptr){
+        _libEGL!.eglReleaseTexImage(_display, previousSurface, EGL_BACK_BUFFER);
+        _libEGL!.eglDestroySurface(_display, previousSurface);
+      }
+      if(texture._boundColorTexture != 0){
+        _rawOpenGl.glDeleteTextures(1, Uint32List.fromList([texture._boundColorTexture]));
+      }
+      texture._boundSurface = surface;
+      texture._boundColorTexture = colorTexture;
+
+      _activeFramebuffer = texture.fboId;
+      _rawOpenGl.glViewport(0, 0, width, height);
+      return true;
+    }
+    finally{
+      calloc.free(id);
+    }
+  }
+
+  /// Copies the multisampled FBO of a resized texture into its IOSurface, and
+  /// submits the frame. Does nothing for a texture that was never resized.
+  void _resolveResizedIOSurface(FlutterAngleTexture texture){
+    if(texture._resolveFbo == 0) return;
+    if(texture.fboId != texture._resolveFbo){
+      final width = (texture.options.width*texture.options.dpr).toInt();
+      final height = (texture.options.height*texture.options.dpr).toInt();
+      // The scissor test applies to a blit; the renderer may leave it enabled.
+      final scissor = _rawOpenGl.glIsEnabled(GL_SCISSOR_TEST) != 0;
+      if(scissor) _rawOpenGl.glDisable(GL_SCISSOR_TEST);
+      _rawOpenGl.glBindFramebuffer(GL_READ_FRAMEBUFFER, texture.fboId);
+      _rawOpenGl.glBindFramebuffer(GL_DRAW_FRAMEBUFFER, texture._resolveFbo);
+      _rawOpenGl.glBlitFramebuffer(0, 0, width, height, 0, 0, width, height, GL_COLOR_BUFFER_BIT, GL_NEAREST);
+      _rawOpenGl.glBindFramebuffer(GL_FRAMEBUFFER, texture.fboId);
+      if(scissor) _rawOpenGl.glEnable(GL_SCISSOR_TEST);
+    }
+    _rawOpenGl.glFlush();
+  }
+
   void updateSource(FlutterAngleTexture texture, [WebGLTexture? sourceTexture]) async {
     if(_disposed) return;
     if (sourceTexture != null) {
@@ -552,6 +705,9 @@ class FlutterAngle {
 
     // If we have an iOS EGL surface created from IOSurface, use it
     if (_useSurface && texture.surfaceId != nullptr) {
+      if (_isApple) {
+        _resolveResizedIOSurface(texture);
+      }
       _libEGL!.eglSwapBuffers(_display, texture.surfaceId!);
     }
     else{
