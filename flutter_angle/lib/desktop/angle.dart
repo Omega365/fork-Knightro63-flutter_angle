@@ -560,25 +560,6 @@ class FlutterAngle {
       assert(_activeFramebuffer != null, 'There is no active FlutterGL Texture to update');
     }
 
-    // ANGLE writes the IOSurface and Flutter reads it on separate Metal queues
-    // with no shared fence, so wait for this frame's GPU work before Flutter is
-    // told to sample it. updateSource has already called glFinish when it drew
-    // a source texture.
-    if (_isApple && _useSurface && texture.surfaceId != nullptr && sourceTexture == null) {
-      const int timeoutNs = 200000000; // 200 ms
-      final sync = _rawOpenGl.glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
-      if (sync != nullptr) {
-        final status = _rawOpenGl.glClientWaitSync(sync, GL_SYNC_FLUSH_COMMANDS_BIT, timeoutNs);
-        _rawOpenGl.glDeleteSync(sync);
-        if (status == GL_TIMEOUT_EXPIRED || status == GL_WAIT_FAILED) {
-          angleConsole.warning('Frame fence not signaled (status: $status), the frame may be incomplete');
-        }
-      }
-      else {
-        _rawOpenGl.glFinish();
-      }
-    }
-
     if (!Platform.isAndroid) {
       if (Platform.isLinux || Platform.isWindows) {
         _channel.invokeMethod('textureFrameAvailable', {"textureId": texture.textureId});
