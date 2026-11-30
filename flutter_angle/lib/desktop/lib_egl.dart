@@ -43,6 +43,10 @@ class EGL {
     return _libEGL!.eglBindTexImage(dpy, surface, buffer);
   }
 
+  int eglReleaseTexImage(Pointer<Void> dpy, Pointer<Void> surface, int buffer) {
+    return _libEGL!.eglReleaseTexImage(dpy, surface, buffer);
+  }
+
   int eglTerminate(Pointer<Void> dpy) {
     return _libEGL!.eglTerminate(dpy);
   }
