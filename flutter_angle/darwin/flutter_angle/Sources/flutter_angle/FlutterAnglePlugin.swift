@@ -64,7 +64,11 @@ import Flutter
             result(FlutterError(code: "INVALID_ARGS", message: "Invalid Width and Height", details: nil))
             return
           }
-        self.renders[textureId]!.resizeTexture(width: width, height: height, result: result)
+        guard let render = self.renders[textureId] else {
+          result(FlutterError(code: "INVALID_TEXTURE_ID", message: "Unknown texture ID", details: nil))
+          return
+        }
+        render.resizeTexture(width: width, height: height, result: result)
       case "deleteTexture":
         guard let args = call.arguments as? [String: Any],
           let textureId = args["textureId"] as? Int64 else {
@@ -79,7 +83,11 @@ import Flutter
           result(FlutterError(code: "INVALID_ARGS", message: "Invalid texture ID", details: nil))
           return
         }
-        self.renders[textureId]!.getIOSurfaceHandle(result: result)
+        guard let render = self.renders[textureId] else {
+          result(FlutterError(code: "INVALID_TEXTURE_ID", message: "Unknown texture ID", details: nil))
+          return
+        }
+        render.getIOSurfaceHandle(result: result)
         #endif
       case "textureFrameAvailable", "updateTexture":
         guard let args = call.arguments as? [String: Any],
@@ -87,7 +95,12 @@ import Flutter
           result(FlutterError(code: "INVALID_ARGS", message: "Invalid texture ID", details: nil))
           return
         }
-        self.renders[textureId]!.textureFrameAvailable(result: result)
+        // A frame signal can arrive after deleteTexture. This is not an error.
+        guard let render = self.renders[textureId] else {
+          result(nil)
+          return
+        }
+        render.textureFrameAvailable(result: result)
       case "initOpenGL":
         #if targetEnvironment(simulator)
         eglInfo = nil
