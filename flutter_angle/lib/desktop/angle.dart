@@ -409,7 +409,7 @@ class FlutterAngle {
       );
 
       final surfacePointer = (result['surfacePointer'] as int?) ?? 0;
-      if (surfacePointer == 0 || !_attachIOSurface(newTexture, Pointer<Void>.fromAddress(surfacePointer), width, height)) {
+      if (surfacePointer == 0 || !_attachIOSurface(newTexture, Pointer<Void>.fromAddress(surfacePointer), width, height, antialias: options.antialias)) {
         angleConsole.error("Failed to attach the IOSurface to the texture");
       }
 
@@ -503,7 +503,7 @@ class FlutterAngle {
 
     if(_useSurface && _isApple){
       final surfacePointer = result['surfacePointer'] as int;
-      if(!_attachIOSurface(texture, Pointer<Void>.fromAddress(surfacePointer), width, height)){
+      if(!_attachIOSurface(texture, Pointer<Void>.fromAddress(surfacePointer), width, height, antialias: options.antialias)){
         // The texture keeps drawing into its previous target.
         return;
       }
@@ -566,14 +566,19 @@ class FlutterAngle {
   /// target besides the FBO's own buffers: a multisampled pbuffer would add a
   /// second set of multisampled colour and depth buffers of its own.
   ///
-  /// When the EGL config is multisampled, the FBO renders into multisampled
-  /// renderbuffers with the same sample count, and [updateTexture] resolves
-  /// them into the IOSurface, so the output stays antialiased.
+  /// When [antialias] is set and the EGL config is multisampled, the FBO
+  /// renders into multisampled renderbuffers with the same sample count, and
+  /// [updateTexture] resolves them into the IOSurface, so the output stays
+  /// antialiased. Without [antialias] the FBO draws straight into the
+  /// IOSurface: the config is always chosen with samples, so this is the only
+  /// place `antialias: false` takes effect on Apple platforms. It also keeps
+  /// the FBO single-sampled, which glBlitFramebuffer requires of a draw
+  /// framebuffer.
   ///
   /// The pbuffer and GL texture of the previous IOSurface are released.
   /// Returns false, and leaves [texture] as it was, when the new target cannot
   /// be made.
-  bool _attachIOSurface(FlutterAngleTexture texture, Pointer<Void> ioSurfacePtr, int width, int height){
+  bool _attachIOSurface(FlutterAngleTexture texture, Pointer<Void> ioSurfacePtr, int width, int height, {required bool antialias}){
     _makeAppleSurfaceCurrent();
 
     final surface = _createEGLSurfaceFromIOSurface(ioSurfacePtr, width, height);
@@ -608,7 +613,15 @@ class FlutterAngle {
       _rawOpenGl.glBindFramebuffer(GL_FRAMEBUFFER, texture._resolveFbo);
       _rawOpenGl.glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, target, colorTexture, 0);
 
-      final samples = _libEGL!.eglGetConfigAttrib(_display, _eglConfig, EglConfigAttribute.samples);
+      final samples = antialias ? _libEGL!.eglGetConfigAttrib(_display, _eglConfig, EglConfigAttribute.samples) : 0;
+      if(samples == 0 && texture.fboId != 0 && texture.fboId != texture._resolveFbo){
+        // Antialias was switched off: free the multisampled FBO and colour buffer.
+        _rawOpenGl.glDeleteFramebuffers(1, Uint32List.fromList([texture.fboId]));
+        if(texture._msaaColor != 0){
+          _rawOpenGl.glDeleteRenderbuffers(1, Uint32List.fromList([texture._msaaColor]));
+          texture._msaaColor = 0;
+        }
+      }
       if(samples > 0){
         // Render into multisampled renderbuffers; updateTexture resolves them.
         if(texture.fboId == 0 || texture.fboId == texture._resolveFbo){
