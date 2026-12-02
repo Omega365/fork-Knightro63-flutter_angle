@@ -409,7 +409,7 @@ class FlutterAngle {
       );
 
       final surfacePointer = (result['surfacePointer'] as int?) ?? 0;
-      if (surfacePointer == 0 || !_attachIOSurface(newTexture, Pointer<Void>.fromAddress(surfacePointer), width, height)) {
+      if (surfacePointer == 0 || !_attachIOSurface(newTexture, Pointer<Void>.fromAddress(surfacePointer), width, height, antialias: options.antialias)) {
         angleConsole.error("Failed to attach the IOSurface to the texture");
       }
 
@@ -503,7 +503,7 @@ class FlutterAngle {
 
     if(_useSurface && _isApple){
       final surfacePointer = result['surfacePointer'] as int;
-      if(!_attachIOSurface(texture, Pointer<Void>.fromAddress(surfacePointer), width, height)){
+      if(!_attachIOSurface(texture, Pointer<Void>.fromAddress(surfacePointer), width, height, antialias: options.antialias)){
         // The texture keeps drawing into its previous target.
         return;
       }
@@ -566,14 +566,15 @@ class FlutterAngle {
   /// target besides the FBO's own buffers: a multisampled pbuffer would add a
   /// second set of multisampled colour and depth buffers of its own.
   ///
-  /// When the EGL config is multisampled, the FBO renders into multisampled
-  /// renderbuffers with the same sample count, and [updateTexture] resolves
-  /// them into the IOSurface, so the output stays antialiased.
+  /// The FBO renders into renderbuffers of its own, and [updateTexture] copies
+  /// them into the IOSurface. With [antialias] and a multisampled EGL config
+  /// they are multisampled with the same sample count, and the copy resolves
+  /// them, so the output stays antialiased.
   ///
   /// The pbuffer and GL texture of the previous IOSurface are released.
   /// Returns false, and leaves [texture] as it was, when the new target cannot
   /// be made.
-  bool _attachIOSurface(FlutterAngleTexture texture, Pointer<Void> ioSurfacePtr, int width, int height){
+  bool _attachIOSurface(FlutterAngleTexture texture, Pointer<Void> ioSurfacePtr, int width, int height, {required bool antialias}){
     _makeAppleSurfaceCurrent();
 
     final surface = _createEGLSurfaceFromIOSurface(ioSurfacePtr, width, height);
@@ -608,22 +609,29 @@ class FlutterAngle {
       _rawOpenGl.glBindFramebuffer(GL_FRAMEBUFFER, texture._resolveFbo);
       _rawOpenGl.glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, target, colorTexture, 0);
 
-      final samples = _libEGL!.eglGetConfigAttrib(_display, _eglConfig, EglConfigAttribute.samples);
+      // Multisampled only when the texture asks for antialias: the config is
+      // always chosen with samples, so this is where `antialias: false` takes
+      // effect. A single-sampled draw framebuffer is also what lets the app
+      // glBlitFramebuffer into it.
+      final samples = antialias ? _libEGL!.eglGetConfigAttrib(_display, _eglConfig, EglConfigAttribute.samples) : 0;
+      // Always a draw buffer of its own, never the IOSurface itself: Flutter
+      // composites the IOSurface while the next frame is drawn, so drawing
+      // into it directly shows a cleared or half-drawn frame. updateTexture
+      // copies the finished frame across in one blit.
+      if(texture.fboId == 0 || texture.fboId == texture._resolveFbo){
+        _rawOpenGl.glGenFramebuffers(1, id);
+        texture.fboId = id.value;
+      }
+      if(texture._msaaColor == 0){
+        _rawOpenGl.glGenRenderbuffers(1, id);
+        texture._msaaColor = id.value;
+      }
+      _rawOpenGl.glBindRenderbuffer(GL_RENDERBUFFER, texture._msaaColor);
       if(samples > 0){
-        // Render into multisampled renderbuffers; updateTexture resolves them.
-        if(texture.fboId == 0 || texture.fboId == texture._resolveFbo){
-          _rawOpenGl.glGenFramebuffers(1, id);
-          texture.fboId = id.value;
-        }
-        if(texture._msaaColor == 0){
-          _rawOpenGl.glGenRenderbuffers(1, id);
-          texture._msaaColor = id.value;
-        }
-        _rawOpenGl.glBindRenderbuffer(GL_RENDERBUFFER, texture._msaaColor);
         _rawOpenGl.glRenderbufferStorageMultisample(GL_RENDERBUFFER, samples, GL_RGBA8, width, height);
       }
       else{
-        texture.fboId = texture._resolveFbo;
+        _rawOpenGl.glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8, width, height);
       }
       if(texture._depthStencil == 0){
         _rawOpenGl.glGenRenderbuffers(1, id);
@@ -639,9 +647,7 @@ class FlutterAngle {
       _rawOpenGl.glBindRenderbuffer(GL_RENDERBUFFER, 0);
 
       _rawOpenGl.glBindFramebuffer(GL_FRAMEBUFFER, texture.fboId);
-      if(samples > 0){
-        _rawOpenGl.glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, texture._msaaColor);
-      }
+      _rawOpenGl.glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, texture._msaaColor);
       _rawOpenGl.glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, texture._depthStencil);
       final status = _rawOpenGl.glCheckFramebufferStatus(GL_FRAMEBUFFER);
       if(status != GL_FRAMEBUFFER_COMPLETE){
